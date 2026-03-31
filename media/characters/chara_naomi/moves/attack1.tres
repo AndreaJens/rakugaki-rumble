@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="CharacterMove" load_steps=11 format=3 uid="uid://uy1sow0amqcq"]
+[gd_resource type="Resource" script_class="CharacterMove" format=3 uid="uid://uy1sow0amqcq"]
 
+[ext_resource type="Script" uid="uid://icbgusas487e" path="res://scripts/cancelRoute.gd" id="1_cpopk"]
 [ext_resource type="Resource" uid="uid://csyfkukhxifa0" path="res://media/characters/all_chara_common/moves/cancels/jc_on_hit.tres" id="1_iq1g5"]
-[ext_resource type="Script" path="res://scripts/move.gd" id="2_0gk37"]
+[ext_resource type="Script" uid="uid://d1m1a6oxxr32u" path="res://scripts/move.gd" id="2_0gk37"]
 [ext_resource type="Resource" uid="uid://cofxbc52qbcei" path="res://media/characters/chara_naomi/moves/cancels/to_adv_kick_hit.tres" id="2_4tamd"]
 [ext_resource type="Resource" uid="uid://bgfsyj8jrds5v" path="res://media/characters/chara_naomi/moves/cancels/to_stratokick_on_hit.tres" id="2_gfimg"]
 [ext_resource type="Resource" uid="uid://baswyhkygam8p" path="res://media/characters/chara_naomi/moves/cancels/to_jknee_hit.tres" id="3_3xuqv"]
@@ -10,40 +11,14 @@
 [ext_resource type="Resource" uid="uid://d2nccsnvqunof" path="res://media/characters/all_chara_common/moves/cancels/jc_n_on_hit.tres" id="5_tiq40"]
 [ext_resource type="Resource" uid="uid://d2quvuuy1qvv0" path="res://media/characters/all_chara_common/moves/cancels/jc_b_on_hit.tres" id="6_pc8er"]
 [ext_resource type="Resource" uid="uid://b7cvjwoql07ce" path="res://media/sounds/slash_sound.tres" id="10_fyg43"]
+[ext_resource type="Script" uid="uid://cqnlfrsyrn4wo" path="res://scripts/soundAtFrame.gd" id="11_c2gb6"]
 
 [resource]
 script = ExtResource("2_0gk37")
-characterState = 0
 internalName = "attack1"
-displayName = ""
 animationName = "attack1"
-startingFrame = 0
 endingFrame = 25
-isHitStunState = false
-loop = false
-canTurnMidMove = false
-logicalVelocityPerFrame = Vector2i(0, 0)
-logicalAccelerationPerFrame = Vector2i(0, 0)
-keepMomentumPercent = 0
-spawnProjectileAtFrame = {}
-canGainMeter = true
-meterCost = 0
-canMeterBreak = false
-forcedMeterBreak = false
-canBeUsedBeforeRoundBegins = false
-canBeUsedAfterRoundEnds = false
-requiresInfinityInstall = false
-requiresZeroInstall = false
-requiresAnyInstall = false
-forbiddenButtons = Array[int]([])
 bufferStartLeniency = 5
-bufferLengthLeniency = 10
-useRawBuffer = false
 input = Array[int]([16])
-inputVariant1 = Array[int]([])
-inputVariant2 = Array[int]([])
-inputVariant3 = Array[int]([])
-cancelRoutes = Array[Resource("res://scripts/cancelRoute.gd")]([ExtResource("2_4tamd"), ExtResource("3_3xuqv"), ExtResource("2_gfimg"), ExtResource("4_pqsfa"), ExtResource("4_nl7bd"), ExtResource("1_iq1g5"), ExtResource("6_pc8er"), ExtResource("5_tiq40")])
-guardFrames = Vector2i(-1, -1)
-soundsAtFrame = Array[Resource("res://scripts/soundAtFrame.gd")]([ExtResource("10_fyg43")])
-timestopFrames = 0
+cancelRoutes = Array[ExtResource("1_cpopk")]([ExtResource("2_4tamd"), ExtResource("3_3xuqv"), ExtResource("2_gfimg"), ExtResource("4_pqsfa"), ExtResource("4_nl7bd"), ExtResource("1_iq1g5"), ExtResource("6_pc8er"), ExtResource("5_tiq40")])
+soundsAtFrame = Array[ExtResource("11_c2gb6")]([ExtResource("10_fyg43")])

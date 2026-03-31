@@ -1,9 +1,9 @@
-[gd_scene load_steps=38 format=3 uid="uid://fnvspxaugubd"]
+[gd_scene format=3 uid="uid://fnvspxaugubd"]
 
-[ext_resource type="Script" path="res://scripts/character.gd" id="1_wago2"]
+[ext_resource type="Script" uid="uid://befixvwragqhe" path="res://scripts/character.gd" id="1_wago2"]
 [ext_resource type="Resource" uid="uid://8twlm04m24uq" path="res://media/characters/chara_rhozetta/characterData.tres" id="2_3jd0h"]
-[ext_resource type="Script" path="res://scripts/characterState.gd" id="2_kfbbf"]
-[ext_resource type="Script" path="res://addons/godot-rollback-netcode/NetworkAnimationPlayer.gd" id="3_o8kwn"]
+[ext_resource type="Script" uid="uid://cgsjh36fbqlip" path="res://scripts/characterState.gd" id="2_kfbbf"]
+[ext_resource type="Script" uid="uid://detyj767mj3hl" path="res://addons/godot-rollback-netcode/NetworkAnimationPlayer.gd" id="3_o8kwn"]
 [ext_resource type="PackedScene" uid="uid://cy2ewlewinwbv" path="res://media/logic/HitBox.tscn" id="4_aq1u3"]
 [ext_resource type="Texture2D" uid="uid://cpvhbgr7f2jwx" path="res://media/characters/chara_rhozetta/sprites/rhozetta2.png" id="4_fduox"]
 [ext_resource type="Texture2D" uid="uid://t1ms8cgwq76o" path="res://media/characters/chara_rhozetta/sprites/rhozetta1.png" id="4_ottud"]
@@ -146,7 +146,7 @@ tracks/8/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_mrc6t"]
 _data = {
-"RESET": SubResource("Animation_ha52s")
+&"RESET": SubResource("Animation_ha52s")
 }
 
 [sub_resource type="Animation" id="Animation_rcg4j"]
@@ -387,42 +387,42 @@ tracks/10/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hq0di"]
 _data = {
-"RESET": SubResource("Animation_rcg4j"),
-"airBurst": ExtResource("23_1o7o5"),
-"airspikes": ExtResource("18_sec5t"),
-"downSpike": ExtResource("27_hihp7"),
-"falling": ExtResource("8_io2t7"),
-"headbash": ExtResource("16_by3qg"),
-"headbash_back": ExtResource("28_j11fi"),
-"hurtGround": ExtResource("11_ijcff"),
-"hurtGround_2": ExtResource("12_fetpv"),
-"hurtSpike": ExtResource("26_gtcsm"),
-"idle": ExtResource("5_p1w35"),
-"infinity_install": ExtResource("19_vciwr"),
-"jumpB": ExtResource("10_pfply"),
-"jumpF": ExtResource("8_88ovt"),
-"knockdown": ExtResource("13_4lin0"),
-"ko": ExtResource("14_mali6"),
-"pendulum": ExtResource("24_ebl0m"),
-"pendulum_backup": SubResource("Animation_2wo05"),
-"rampage": ExtResource("19_5nqbn"),
-"rampage_startup": ExtResource("25_bd7d3"),
-"victory": ExtResource("22_r3c2h"),
-"walkB": ExtResource("7_fh8yx"),
-"walkF": ExtResource("6_h5eb7"),
-"wallsplat": ExtResource("16_co4v5"),
-"zero_install": ExtResource("21_tyvqx")
+&"RESET": SubResource("Animation_rcg4j"),
+&"airBurst": ExtResource("23_1o7o5"),
+&"airspikes": ExtResource("18_sec5t"),
+&"downSpike": ExtResource("27_hihp7"),
+&"falling": ExtResource("8_io2t7"),
+&"headbash": ExtResource("16_by3qg"),
+&"headbash_back": ExtResource("28_j11fi"),
+&"hurtGround": ExtResource("11_ijcff"),
+&"hurtGround_2": ExtResource("12_fetpv"),
+&"hurtSpike": ExtResource("26_gtcsm"),
+&"idle": ExtResource("5_p1w35"),
+&"infinity_install": ExtResource("19_vciwr"),
+&"jumpB": ExtResource("10_pfply"),
+&"jumpF": ExtResource("8_88ovt"),
+&"knockdown": ExtResource("13_4lin0"),
+&"ko": ExtResource("14_mali6"),
+&"pendulum": ExtResource("24_ebl0m"),
+&"pendulum_backup": SubResource("Animation_2wo05"),
+&"rampage": ExtResource("19_5nqbn"),
+&"rampage_startup": ExtResource("25_bd7d3"),
+&"victory": ExtResource("22_r3c2h"),
+&"walkB": ExtResource("7_fh8yx"),
+&"walkF": ExtResource("6_h5eb7"),
+&"wallsplat": ExtResource("16_co4v5"),
+&"zero_install": ExtResource("21_tyvqx")
 }
 
-[node name="Character" type="Node2D"]
+[node name="Character" type="Node2D" unique_id=124617574]
 script = ExtResource("1_wago2")
 characterData = ExtResource("2_3jd0h")
 zeroInstallActive = true
 
-[node name="CharacterState" type="Node" parent="."]
+[node name="CharacterState" type="Node" parent="." unique_id=1744011744]
 script = ExtResource("2_kfbbf")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=356267946]
 z_index = 100
 texture_filter = 6
 scale = Vector2(0.6, 0.6)
@@ -432,46 +432,44 @@ hframes = 4
 vframes = 4
 frame = 2
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=264273357]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_mrc6t"),
-"rhozetta": SubResource("AnimationLibrary_hq0di")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=586564300]
+libraries/ = SubResource("AnimationLibrary_mrc6t")
+libraries/rhozetta = SubResource("AnimationLibrary_hq0di")
 speed_scale = 0.0
 script = ExtResource("3_o8kwn")
 
-[node name="HitBoxes" type="Node2D" parent="."]
+[node name="HitBoxes" type="Node2D" parent="." unique_id=1982701470]
 
-[node name="HitBox" parent="HitBoxes" instance=ExtResource("4_aq1u3")]
+[node name="HitBox" parent="HitBoxes" unique_id=659270230 instance=ExtResource("4_aq1u3")]
 moveReactionOnHitGround = "hurtG"
 moveReactionOnHitAir = "hurtSpike"
 damage = 12000
 boxSize = Rect2i(150000, -200000, 300000, 300000)
 
-[node name="HitBox2" parent="HitBoxes" instance=ExtResource("4_aq1u3")]
+[node name="HitBox2" parent="HitBoxes" unique_id=662473409 instance=ExtResource("4_aq1u3")]
 
-[node name="HitBox3" parent="HitBoxes" instance=ExtResource("4_aq1u3")]
+[node name="HitBox3" parent="HitBoxes" unique_id=1798635398 instance=ExtResource("4_aq1u3")]
 
-[node name="HitBox4" parent="HitBoxes" instance=ExtResource("4_aq1u3")]
+[node name="HitBox4" parent="HitBoxes" unique_id=834569363 instance=ExtResource("4_aq1u3")]
 
-[node name="HitBox5" parent="HitBoxes" instance=ExtResource("4_aq1u3")]
+[node name="HitBox5" parent="HitBoxes" unique_id=638712152 instance=ExtResource("4_aq1u3")]
 
-[node name="HurtBoxes" type="Node2D" parent="."]
+[node name="HurtBoxes" type="Node2D" parent="." unique_id=416595567]
 
-[node name="HurtBox" parent="HurtBoxes" instance=ExtResource("5_my4pl")]
+[node name="HurtBox" parent="HurtBoxes" unique_id=1535091801 instance=ExtResource("5_my4pl")]
 boxSize = Rect2i(0, 0, 0, 0)
 
-[node name="HurtBox2" parent="HurtBoxes" instance=ExtResource("5_my4pl")]
+[node name="HurtBox2" parent="HurtBoxes" unique_id=1934624771 instance=ExtResource("5_my4pl")]
 boxSize = Rect2i(270000, -200000, 200000, 200000)
 
-[node name="HurtBox3" parent="HurtBoxes" instance=ExtResource("5_my4pl")]
+[node name="HurtBox3" parent="HurtBoxes" unique_id=854900234 instance=ExtResource("5_my4pl")]
 
-[node name="HurtBox4" parent="HurtBoxes" instance=ExtResource("5_my4pl")]
+[node name="HurtBox4" parent="HurtBoxes" unique_id=1863857468 instance=ExtResource("5_my4pl")]
 
-[node name="HurtBox5" parent="HurtBoxes" instance=ExtResource("5_my4pl")]
+[node name="HurtBox5" parent="HurtBoxes" unique_id=1573724271 instance=ExtResource("5_my4pl")]
 
-[node name="PushBox" parent="." instance=ExtResource("6_50ynk")]
+[node name="PushBox" parent="." unique_id=1142159473 instance=ExtResource("6_50ynk")]
 active = true
 boxSize = Rect2i(0, -100000, 180000, 200000)

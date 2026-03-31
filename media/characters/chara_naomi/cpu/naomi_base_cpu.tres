@@ -1,15 +1,14 @@
-[gd_resource type="Resource" script_class="CpuOpponentRuleset" load_steps=94 format=3 uid="uid://b3tg814hs63y5"]
+[gd_resource type="Resource" script_class="CpuOpponentRuleset" format=3 uid="uid://b3tg814hs63y5"]
 
-[ext_resource type="Script" path="res://scripts/CPUOpponentRule.gd" id="1_48oj1"]
-[ext_resource type="Script" path="res://scripts/CPUOpponentRuleset.gd" id="1_ojrog"]
-[ext_resource type="Script" path="res://scripts/CPUOpponentMove.gd" id="2_8ju61"]
-[ext_resource type="Script" path="res://scripts/CPUOpponentCombo.gd" id="2_syi1e"]
+[ext_resource type="Script" uid="uid://dcedva00ba7eg" path="res://scripts/CPUOpponentRule.gd" id="1_48oj1"]
+[ext_resource type="Script" uid="uid://de4xwfmvaub14" path="res://scripts/CPUOpponentRuleset.gd" id="1_ojrog"]
+[ext_resource type="Script" uid="uid://mvwuxeb8o5wo" path="res://scripts/CPUOpponentMove.gd" id="2_8ju61"]
+[ext_resource type="Script" uid="uid://cj55minafc2sa" path="res://scripts/CPUOpponentCombo.gd" id="2_syi1e"]
 
 [sub_resource type="Resource" id="Resource_15tvo"]
 script = ExtResource("1_48oj1")
 trigger = 7
 operator = 0
-valueInt = 0
 valueString = "attack2"
 
 [sub_resource type="Resource" id="Resource_7h724"]
@@ -17,56 +16,41 @@ script = ExtResource("1_48oj1")
 trigger = 2
 operator = 5
 valueInt = 350000
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_b1va2"]
 script = ExtResource("1_48oj1")
 trigger = 8
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_w04lx"]
 script = ExtResource("1_48oj1")
 trigger = 8
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_mssr6"]
 script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_w04lx")])
-weight = 0
 targetMoveName = "attackJumpKnee"
-tickToNextMove = -1
 
 [sub_resource type="Resource" id="Resource_op5tv"]
 script = ExtResource("1_48oj1")
 trigger = 8
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_sbwjn"]
 script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_op5tv")])
-weight = 0
 targetMoveName = "attackJumpKickAir"
-tickToNextMove = -1
 
 [sub_resource type="Resource" id="Resource_dmsqx"]
 script = ExtResource("1_48oj1")
 trigger = 8
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_22imy"]
 script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_dmsqx")])
-weight = 0
 targetMoveName = "downSpike"
-tickToNextMove = -1
 
 [sub_resource type="Resource" id="Resource_3yg01"]
 script = ExtResource("2_syi1e")
@@ -78,21 +62,16 @@ weight = 25
 script = ExtResource("1_48oj1")
 trigger = 8
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_7l08h"]
 script = ExtResource("1_48oj1")
 trigger = 18
 operator = 1
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_it47n"]
 script = ExtResource("1_48oj1")
 trigger = 7
 operator = 0
-valueInt = 0
 valueString = "attack2"
 
 [sub_resource type="Resource" id="Resource_vo5or"]
@@ -100,19 +79,15 @@ script = ExtResource("1_48oj1")
 trigger = 12
 operator = 3
 valueInt = 5
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_usyxx"]
 script = ExtResource("1_48oj1")
 trigger = 8
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_wb0wc"]
 script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_usyxx")])
-weight = 0
 targetMoveName = "attackJumpKick"
 tickToNextMove = 28
 
@@ -120,13 +95,10 @@ tickToNextMove = 28
 script = ExtResource("1_48oj1")
 trigger = 19
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_owr45"]
 script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_vlrj8")])
-weight = 0
 targetMoveName = "attack2"
 tickToNextMove = 0
 
@@ -134,34 +106,25 @@ tickToNextMove = 0
 script = ExtResource("1_48oj1")
 trigger = 8
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_d7ok2"]
 script = ExtResource("1_48oj1")
 trigger = 7
 operator = 0
-valueInt = 0
 valueString = "attack2"
 
 [sub_resource type="Resource" id="Resource_4bnmh"]
 script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_7phad"), SubResource("Resource_d7ok2")])
-weight = 0
 targetMoveName = "jumpF"
 tickToNextMove = 5
 
 [sub_resource type="Resource" id="Resource_nw0th"]
 script = ExtResource("1_48oj1")
-trigger = 0
-operator = -1
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_yrwqv"]
 script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_nw0th")])
-weight = 0
 targetMoveName = "attack1Air"
 tickToNextMove = 45
 
@@ -169,27 +132,21 @@ tickToNextMove = 45
 script = ExtResource("1_48oj1")
 trigger = 18
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_blgek"]
 script = ExtResource("1_48oj1")
 trigger = 19
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_drd2k"]
 script = ExtResource("1_48oj1")
 trigger = 2
 operator = 5
 valueInt = 250000
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_otp4l"]
 script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_tdwve"), SubResource("Resource_blgek"), SubResource("Resource_drd2k")])
-weight = 0
 targetMoveName = "attack1"
 tickToNextMove = 0
 
@@ -204,27 +161,22 @@ script = ExtResource("1_48oj1")
 trigger = 2
 operator = 2
 valueInt = 400000
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_bpxj2"]
 script = ExtResource("1_48oj1")
 trigger = 8
 operator = 1
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_twk5w"]
 script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_tb4pm"), SubResource("Resource_bpxj2")])
 weight = 10
 targetMoveName = "walkF"
-tickToNextMove = -1
 
 [sub_resource type="Resource" id="Resource_8h2wu"]
 script = ExtResource("1_48oj1")
 trigger = 7
 operator = 0
-valueInt = 0
 valueString = "walkF"
 
 [sub_resource type="Resource" id="Resource_ton5d"]
@@ -232,76 +184,61 @@ script = ExtResource("1_48oj1")
 trigger = 1
 operator = 4
 valueInt = 400000
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_ik0oy"]
 script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_8h2wu"), SubResource("Resource_ton5d")])
 weight = 30
 targetMoveName = "f2idle"
-tickToNextMove = -1
 
 [sub_resource type="Resource" id="Resource_qqi4s"]
 script = ExtResource("1_48oj1")
 trigger = 2
 operator = 4
 valueInt = 400000
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_vmf0i"]
 script = ExtResource("1_48oj1")
 trigger = 11
 operator = 1
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_hndvj"]
 script = ExtResource("1_48oj1")
 trigger = 19
 operator = 1
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_a52bp"]
 script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_qqi4s"), SubResource("Resource_vmf0i"), SubResource("Resource_hndvj")])
 weight = 10
 targetMoveName = "walkB"
-tickToNextMove = -1
 
 [sub_resource type="Resource" id="Resource_1cwgs"]
 script = ExtResource("1_48oj1")
 trigger = 2
 operator = 2
 valueInt = 500000
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_473t4"]
 script = ExtResource("1_48oj1")
 trigger = 17
 operator = 1
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_82kdt"]
 script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_1cwgs"), SubResource("Resource_473t4")])
 weight = 10
 targetMoveName = "jumpF"
-tickToNextMove = -1
 
 [sub_resource type="Resource" id="Resource_jnc27"]
 script = ExtResource("1_48oj1")
 trigger = 8
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_l514k"]
 script = ExtResource("1_48oj1")
 trigger = 7
 operator = 0
-valueInt = 0
 valueString = "attack1Dash"
 
 [sub_resource type="Resource" id="Resource_pgg1m"]
@@ -309,27 +246,22 @@ script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_jnc27"), SubResource("Resource_l514k")])
 weight = 15000
 targetMoveName = "jumpF"
-tickToNextMove = -1
 
 [sub_resource type="Resource" id="Resource_qu2qc"]
 script = ExtResource("1_48oj1")
 trigger = 2
 operator = 5
 valueInt = 360000
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_5dofj"]
 script = ExtResource("1_48oj1")
 trigger = 17
 operator = 1
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_0q75s"]
 script = ExtResource("1_48oj1")
 trigger = 7
 operator = 1
-valueInt = 0
 valueString = "attack1"
 
 [sub_resource type="Resource" id="Resource_rt2wj"]
@@ -337,27 +269,22 @@ script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_qu2qc"), SubResource("Resource_5dofj"), SubResource("Resource_0q75s")])
 weight = 15
 targetMoveName = "attack1"
-tickToNextMove = -1
 
 [sub_resource type="Resource" id="Resource_pyfbb"]
 script = ExtResource("1_48oj1")
 trigger = 17
 operator = 1
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_udej6"]
 script = ExtResource("1_48oj1")
 trigger = 2
 operator = 5
 valueInt = 380000
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_dmvab"]
 script = ExtResource("1_48oj1")
 trigger = 7
 operator = 1
-valueInt = 0
 valueString = "attack2"
 
 [sub_resource type="Resource" id="Resource_wq6h5"]
@@ -371,21 +298,17 @@ tickToNextMove = 5
 script = ExtResource("1_48oj1")
 trigger = 8
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_a77jg"]
 script = ExtResource("1_48oj1")
 trigger = 2
 operator = 5
 valueInt = 400000
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_51805"]
 script = ExtResource("1_48oj1")
 trigger = 7
 operator = 1
-valueInt = 0
 valueString = "attackJumpKnee"
 
 [sub_resource type="Resource" id="Resource_as4kd"]
@@ -393,27 +316,21 @@ script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_kkl6b"), SubResource("Resource_a77jg"), SubResource("Resource_51805")])
 weight = 30
 targetMoveName = "attackJumpKnee"
-tickToNextMove = -1
 
 [sub_resource type="Resource" id="Resource_qjti6"]
 script = ExtResource("1_48oj1")
 trigger = 8
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_1keus"]
 script = ExtResource("1_48oj1")
 trigger = 17
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_cwdbd"]
 script = ExtResource("1_48oj1")
 trigger = 7
 operator = 1
-valueInt = 0
 valueString = "attackJumpKickAir"
 
 [sub_resource type="Resource" id="Resource_gd2nh"]
@@ -421,139 +338,110 @@ script = ExtResource("1_48oj1")
 trigger = 2
 operator = 5
 valueInt = 350000
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_4h4sc"]
 script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_qjti6"), SubResource("Resource_1keus"), SubResource("Resource_cwdbd"), SubResource("Resource_gd2nh")])
 weight = 35
 targetMoveName = "attackJumpKickAir"
-tickToNextMove = -1
 
 [sub_resource type="Resource" id="Resource_8mu3s"]
 script = ExtResource("1_48oj1")
 trigger = 17
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_ktqge"]
 script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_8mu3s")])
 weight = 65
 targetMoveName = "downSpike"
-tickToNextMove = -1
 
 [sub_resource type="Resource" id="Resource_nku81"]
 script = ExtResource("1_48oj1")
 trigger = 8
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_niveo"]
 script = ExtResource("1_48oj1")
 trigger = 7
 operator = 0
-valueInt = 0
 valueString = "attackJumpKickAir"
 
 [sub_resource type="Resource" id="Resource_61hfq"]
 script = ExtResource("1_48oj1")
 trigger = 17
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_7gt3e"]
 script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_nku81"), SubResource("Resource_niveo"), SubResource("Resource_61hfq")])
 weight = 200
 targetMoveName = "downSpike_fwp"
-tickToNextMove = -1
 
 [sub_resource type="Resource" id="Resource_0lvxv"]
 script = ExtResource("1_48oj1")
 trigger = 1
 operator = 3
 valueInt = 550000
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_8oofd"]
 script = ExtResource("1_48oj1")
 trigger = 17
 operator = 1
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_3nhee"]
 script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_0lvxv"), SubResource("Resource_8oofd")])
 weight = 15
 targetMoveName = "attackJumpKickPrep"
-tickToNextMove = -1
 
 [sub_resource type="Resource" id="Resource_1jrc1"]
 script = ExtResource("1_48oj1")
 trigger = 13
 operator = 5
 valueInt = 30000
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_k34k1"]
 script = ExtResource("1_48oj1")
 trigger = 15
 operator = 3
 valueInt = 30000
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_7yonh"]
 script = ExtResource("1_48oj1")
 trigger = 17
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_wkpxp"]
 script = ExtResource("1_48oj1")
 trigger = 11
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_fyowq"]
 script = ExtResource("1_48oj1")
 trigger = 12
 operator = 3
 valueInt = 5
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_mgie7"]
 script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_1jrc1"), SubResource("Resource_k34k1"), SubResource("Resource_7yonh"), SubResource("Resource_wkpxp"), SubResource("Resource_fyowq")])
-weight = 0
 targetMoveName = "airBurst"
-tickToNextMove = -1
 
 [sub_resource type="Resource" id="Resource_0gsyg"]
 script = ExtResource("1_48oj1")
 trigger = 18
 operator = 1
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_gpcdr"]
 script = ExtResource("1_48oj1")
 trigger = 8
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_xwrc6"]
 script = ExtResource("1_48oj1")
 trigger = 7
 operator = 0
-valueInt = 0
 valueString = "attackJumpKickLong"
 
 [sub_resource type="Resource" id="Resource_fxufy"]
@@ -561,28 +449,23 @@ script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_0gsyg"), SubResource("Resource_gpcdr"), SubResource("Resource_xwrc6")])
 weight = 1500
 targetMoveName = "attackJumpKnee"
-tickToNextMove = -1
 
 [sub_resource type="Resource" id="Resource_4rqmb"]
 script = ExtResource("1_48oj1")
 trigger = 24
 operator = 0
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_4h3us"]
 script = ExtResource("1_48oj1")
 trigger = 2
 operator = 5
 valueInt = 400000
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_wohs4"]
 script = ExtResource("1_48oj1")
 trigger = 12
 operator = 3
 valueInt = 5
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_47ium"]
 script = ExtResource("2_8ju61")
@@ -595,36 +478,28 @@ tickToNextMove = 5
 script = ExtResource("1_48oj1")
 trigger = 18
 operator = 1
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_285hv"]
 script = ExtResource("1_48oj1")
 trigger = 17
 operator = 1
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_g2d1g"]
 script = ExtResource("1_48oj1")
 trigger = 24
 operator = 1
-valueInt = 0
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_blvo3"]
 script = ExtResource("1_48oj1")
 trigger = 2
 operator = 5
 valueInt = 250000
-valueString = ""
 
 [sub_resource type="Resource" id="Resource_1ovs0"]
 script = ExtResource("2_8ju61")
 conditions = Array[ExtResource("1_48oj1")]([SubResource("Resource_ro4vj"), SubResource("Resource_285hv"), SubResource("Resource_g2d1g"), SubResource("Resource_blvo3")])
 weight = 5
 targetMoveName = "jumpF"
-tickToNextMove = -1
 
 [resource]
 script = ExtResource("1_ojrog")

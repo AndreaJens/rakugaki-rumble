@@ -1,14 +1,14 @@
-[gd_scene load_steps=51 format=3 uid="uid://c07vx7o11k05c"]
+[gd_scene format=3 uid="uid://c07vx7o11k05c"]
 
-[ext_resource type="Script" path="res://scripts/game_scene.gd" id="1_xmmq4"]
+[ext_resource type="Script" uid="uid://dqf57ysw4hk0p" path="res://scripts/game_scene.gd" id="1_xmmq4"]
 [ext_resource type="Texture2D" uid="uid://22d6uosuodhe" path="res://media/stages/stage_grid/backgroundFull.jpg" id="2_8rf0r"]
 [ext_resource type="Material" uid="uid://xpbvfj8yi367" path="res://media/characters/all_chara_common/p2Shader.tres" id="2_cc3a5"]
-[ext_resource type="Script" path="res://scripts/InputBufferManager.gd" id="2_o2pvg"]
-[ext_resource type="Script" path="res://scripts/stage.gd" id="3_bjea5"]
-[ext_resource type="Script" path="res://scripts/CPUOpponentCore.gd" id="4_0mt63"]
-[ext_resource type="Script" path="res://scripts/CollisionManager.gd" id="5_avhut"]
+[ext_resource type="Script" uid="uid://b3bbr3x5wpwk8" path="res://scripts/InputBufferManager.gd" id="2_o2pvg"]
+[ext_resource type="Script" uid="uid://ck4gjmw6bcqu6" path="res://scripts/stage.gd" id="3_bjea5"]
+[ext_resource type="Script" uid="uid://bbecgpd2dwd1c" path="res://scripts/CPUOpponentCore.gd" id="4_0mt63"]
+[ext_resource type="Script" uid="uid://cxjcqoeihlkit" path="res://scripts/CollisionManager.gd" id="5_avhut"]
 [ext_resource type="Texture2D" uid="uid://bi2nxs31s558p" path="res://media/hud/blackPaper.png" id="6_7wx2e"]
-[ext_resource type="Script" path="res://scripts/Hud.gd" id="6_8oj7r"]
+[ext_resource type="Script" uid="uid://bsy6egw10pp3n" path="res://scripts/Hud.gd" id="6_8oj7r"]
 [ext_resource type="Texture2D" uid="uid://chacxkkh0a044" path="res://media/hud/barUnder_2.png" id="6_o3lni"]
 [ext_resource type="Texture2D" uid="uid://rlp54xxypgt1" path="res://media/hud/systemMessages/comboCounter.png" id="7_fac75"]
 [ext_resource type="Texture2D" uid="uid://rq1cp8mt1588" path="res://media/hud/systemMessages/KO2.png" id="7_in12c"]
@@ -24,7 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://b3gfqacv5wqjs" path="res://media/hud/roundWinCounterFullW.png" id="11_efqef"]
 [ext_resource type="Texture2D" uid="uid://dcjqqkhyf5828" path="res://media/hud/roundWinCounter.png" id="15_13s2k"]
 [ext_resource type="Texture2D" uid="uid://dau2j1nwuiacj" path="res://media/hud/systemMessages/foil.png" id="20_3hgdt"]
-[ext_resource type="Script" path="res://scripts/SystemMessageHud.gd" id="20_4frnj"]
+[ext_resource type="Script" uid="uid://v6sbv0vmdi22" path="res://scripts/SystemMessageHud.gd" id="20_4frnj"]
 [ext_resource type="Texture2D" uid="uid://bgr8eufmx8jq1" path="res://media/hud/brushBackground.png" id="20_ra0yn"]
 [ext_resource type="Texture2D" uid="uid://bli3wuidvroat" path="res://media/hud/systemMessages/train.png" id="21_cgrsi"]
 [ext_resource type="Texture2D" uid="uid://chtbjs5lxwjyb" path="res://media/hud/brushBarFull.png" id="21_iu523"]
@@ -34,12 +34,12 @@
 [ext_resource type="PackedScene" uid="uid://bvrseqwr8eytr" path="res://media/characters/all_chara_common/character_blueprint.tscn" id="25_rv40u"]
 [ext_resource type="PackedScene" uid="uid://dn21r3h6xh115" path="res://media/scenes/training_data.tscn" id="26_1elv8"]
 [ext_resource type="Texture2D" uid="uid://cad7j7aa46sk5" path="res://media/hud/systemMessages/MATCHPOINT.png" id="26_qkodm"]
-[ext_resource type="Script" path="res://scripts/OnlineScoreController.gd" id="27_fovlu"]
+[ext_resource type="Script" uid="uid://cek2fn5r4wxul" path="res://scripts/OnlineScoreController.gd" id="27_fovlu"]
 [ext_resource type="PackedScene" uid="uid://cp6hpmw16o684" path="res://media/characters/all_chara_common/hit_spark.tscn" id="27_ubfy6"]
 [ext_resource type="Texture2D" uid="uid://c1x86njda7i0o" path="res://media/hud/systemMessages/P1_WINS.png" id="31_p3bpk"]
 [ext_resource type="Texture2D" uid="uid://dlcxjp7wufdyx" path="res://media/hud/systemMessages/P2_WINS.png" id="32_np2o6"]
 [ext_resource type="PackedScene" uid="uid://dumfo8ie8yx1j" path="res://media/hud/post_match_menu.tscn" id="34_ifx8l"]
-[ext_resource type="Script" path="res://scripts/generic_menu.gd" id="35_mrita"]
+[ext_resource type="Script" uid="uid://byx60oh66wpgk" path="res://scripts/generic_menu.gd" id="35_mrita"]
 [ext_resource type="Texture2D" uid="uid://dunanraublt1s" path="res://media/hud/systemMessages/QUIT.png" id="36_ofd7y"]
 [ext_resource type="Texture2D" uid="uid://bemadbec0by4p" path="res://media/hud/systemMessages/NO.png" id="37_nhrr2"]
 [ext_resource type="Texture2D" uid="uid://c1owh2oukugr2" path="res://media/hud/systemMessages/YES.png" id="38_dl2q0"]
@@ -59,7 +59,7 @@ font_size = 48
 shadow_size = 3
 shadow_color = Color(0, 0, 0, 0.580392)
 
-[node name="GameScene" type="Node2D"]
+[node name="GameScene" type="Node2D" unique_id=999831428]
 script = ExtResource("1_xmmq4")
 hasWallDamage = false
 phaseTransitionMaxCounter = 100
@@ -68,51 +68,51 @@ hitFreezeDownSpikeFrames = 20
 altColor1Shader = ExtResource("2_cc3a5")
 preventDeath = true
 
-[node name="Camera" type="Camera2D" parent="."]
+[node name="Camera" type="Camera2D" parent="." unique_id=1917164736]
 position = Vector2(566, 319)
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0
 rotation_smoothing_enabled = true
 
-[node name="CollisionManager" type="Node" parent="."]
+[node name="CollisionManager" type="Node" parent="." unique_id=1973467064]
 script = ExtResource("5_avhut")
 
-[node name="CPUControllerPlayer1" type="Node" parent="." node_paths=PackedStringArray("actor", "opponent")]
+[node name="CPUControllerPlayer1" type="Node" parent="." unique_id=1634440133 node_paths=PackedStringArray("actor", "opponent")]
 script = ExtResource("4_0mt63")
 ticksBetweenDecisions = 15
 actor = NodePath("../Characters/CharacterParent/Character1")
 opponent = NodePath("../Characters/CharacterParent/Character2")
 
-[node name="CPUControllerPlayer2" type="Node" parent="." node_paths=PackedStringArray("actor", "opponent")]
+[node name="CPUControllerPlayer2" type="Node" parent="." unique_id=1123978300 node_paths=PackedStringArray("actor", "opponent")]
 script = ExtResource("4_0mt63")
 ticksBetweenDecisions = 15
 actor = NodePath("../Characters/CharacterParent/Character2")
 opponent = NodePath("../Characters/CharacterParent/Character1")
 
-[node name="InputManagerP1" type="Node" parent="."]
+[node name="InputManagerP1" type="Node" parent="." unique_id=1952333732]
 script = ExtResource("2_o2pvg")
 deviceId = 0
 
-[node name="InputManagerP2" type="Node" parent="."]
+[node name="InputManagerP2" type="Node" parent="." unique_id=573806296]
 script = ExtResource("2_o2pvg")
 playerIdentifier = "p2"
 deviceId = 1
 
-[node name="Stage" type="Node2D" parent="."]
+[node name="Stage" type="Node2D" parent="." unique_id=111965954]
 script = ExtResource("3_bjea5")
 stageSize = Vector2i(1878, 840)
 characterOffset = Vector2i(300, 720)
 stageTexture = ExtResource("2_8rf0r")
 
-[node name="StageSprite" type="Sprite2D" parent="Stage"]
+[node name="StageSprite" type="Sprite2D" parent="Stage" unique_id=212476470]
 position = Vector2(567, 318)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("2_8rf0r")
 
-[node name="Canvas" type="CanvasLayer" parent="."]
+[node name="Canvas" type="CanvasLayer" parent="." unique_id=902060971]
 layer = 0
 
-[node name="Hud" type="Control" parent="Canvas" node_paths=PackedStringArray("systemMessageManager", "trainingMessage")]
+[node name="Hud" type="Control" parent="Canvas" unique_id=1977756976 node_paths=PackedStringArray("systemMessageManager", "trainingMessage")]
 custom_minimum_size = Vector2(1134, 636)
 layout_mode = 3
 anchors_preset = 8
@@ -133,23 +133,23 @@ roundWonTexture = ExtResource("11_efqef")
 systemMessageManager = NodePath("../../SystemMessages/System")
 trainingMessage = NodePath("TrainingModeFlag")
 
-[node name="Background" type="Sprite2D" parent="Canvas/Hud"]
+[node name="Background" type="Sprite2D" parent="Canvas/Hud" unique_id=517684971]
 position = Vector2(566, -234)
 texture = ExtResource("6_7wx2e")
 
-[node name="Bar1Bg" type="Sprite2D" parent="Canvas/Hud"]
+[node name="Bar1Bg" type="Sprite2D" parent="Canvas/Hud" unique_id=444991984]
 position = Vector2(88, 14)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("6_o3lni")
 centered = false
 
-[node name="Bar2Bg" type="Sprite2D" parent="Canvas/Hud"]
+[node name="Bar2Bg" type="Sprite2D" parent="Canvas/Hud" unique_id=175080751]
 position = Vector2(1049, 14)
 scale = Vector2(-0.6, 0.6)
 texture = ExtResource("6_o3lni")
 centered = false
 
-[node name="HpBarChar1" type="TextureProgressBar" parent="Canvas/Hud"]
+[node name="HpBarChar1" type="TextureProgressBar" parent="Canvas/Hud" unique_id=759916351]
 layout_mode = 0
 offset_left = 108.0
 offset_top = 36.0
@@ -162,7 +162,7 @@ texture_under = ExtResource("8_u8mdb")
 texture_over = ExtResource("9_e4c1u")
 texture_progress = ExtResource("10_s6m8d")
 
-[node name="HpBarChar2" type="TextureProgressBar" parent="Canvas/Hud"]
+[node name="HpBarChar2" type="TextureProgressBar" parent="Canvas/Hud" unique_id=320853929]
 layout_mode = 0
 offset_left = 1029.0
 offset_top = 36.0
@@ -175,91 +175,91 @@ texture_under = ExtResource("8_u8mdb")
 texture_over = ExtResource("9_e4c1u")
 texture_progress = ExtResource("10_s6m8d")
 
-[node name="CharacterName1" type="Sprite2D" parent="Canvas/Hud"]
+[node name="CharacterName1" type="Sprite2D" parent="Canvas/Hud" unique_id=715677266]
 visible = false
 position = Vector2(189, 70)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("11_ccb2l")
 centered = false
 
-[node name="CharacterName2" type="Sprite2D" parent="Canvas/Hud"]
+[node name="CharacterName2" type="Sprite2D" parent="Canvas/Hud" unique_id=1928732885]
 visible = false
 position = Vector2(754, 70)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("11_ccb2l")
 centered = false
 
-[node name="overlay1" type="Sprite2D" parent="Canvas/Hud"]
+[node name="overlay1" type="Sprite2D" parent="Canvas/Hud" unique_id=21054152]
 position = Vector2(291, 59)
 scale = Vector2(0.553774, 0.538278)
 texture = ExtResource("9_uk4xi")
 
-[node name="overlay2" type="Sprite2D" parent="Canvas/Hud"]
+[node name="overlay2" type="Sprite2D" parent="Canvas/Hud" unique_id=776356118]
 position = Vector2(838, 51)
 scale = Vector2(0.571698, 0.563736)
 texture = ExtResource("10_5nypi")
 
-[node name="RoundCountersP1" type="Node2D" parent="Canvas/Hud"]
+[node name="RoundCountersP1" type="Node2D" parent="Canvas/Hud" unique_id=451402416]
 position = Vector2(445, 20)
 
-[node name="Round1" type="Sprite2D" parent="Canvas/Hud/RoundCountersP1"]
+[node name="Round1" type="Sprite2D" parent="Canvas/Hud/RoundCountersP1" unique_id=2015945834]
 scale = Vector2(0.33, 0.33)
 texture = ExtResource("15_13s2k")
 
-[node name="Round2" type="Sprite2D" parent="Canvas/Hud/RoundCountersP1"]
+[node name="Round2" type="Sprite2D" parent="Canvas/Hud/RoundCountersP1" unique_id=1669980513]
 position = Vector2(-36, 0)
 scale = Vector2(0.33, 0.33)
 texture = ExtResource("15_13s2k")
 
-[node name="Round3" type="Sprite2D" parent="Canvas/Hud/RoundCountersP1"]
+[node name="Round3" type="Sprite2D" parent="Canvas/Hud/RoundCountersP1" unique_id=1015462331]
 position = Vector2(-72, 0)
 scale = Vector2(0.33, 0.33)
 texture = ExtResource("15_13s2k")
 
-[node name="Round4" type="Sprite2D" parent="Canvas/Hud/RoundCountersP1"]
+[node name="Round4" type="Sprite2D" parent="Canvas/Hud/RoundCountersP1" unique_id=1076332164]
 position = Vector2(-108, 0)
 scale = Vector2(0.33, 0.33)
 texture = ExtResource("15_13s2k")
 
-[node name="Round5" type="Sprite2D" parent="Canvas/Hud/RoundCountersP1"]
+[node name="Round5" type="Sprite2D" parent="Canvas/Hud/RoundCountersP1" unique_id=820425680]
 position = Vector2(-144, 0)
 scale = Vector2(0.33, 0.33)
 texture = ExtResource("15_13s2k")
 
-[node name="RoundCountersP2" type="Node2D" parent="Canvas/Hud"]
+[node name="RoundCountersP2" type="Node2D" parent="Canvas/Hud" unique_id=498122095]
 position = Vector2(691, 20)
 
-[node name="Round1" type="Sprite2D" parent="Canvas/Hud/RoundCountersP2"]
+[node name="Round1" type="Sprite2D" parent="Canvas/Hud/RoundCountersP2" unique_id=1812926359]
 scale = Vector2(0.33, 0.33)
 texture = ExtResource("15_13s2k")
 
-[node name="Round2" type="Sprite2D" parent="Canvas/Hud/RoundCountersP2"]
+[node name="Round2" type="Sprite2D" parent="Canvas/Hud/RoundCountersP2" unique_id=106304424]
 position = Vector2(36, 0)
 scale = Vector2(0.33, 0.33)
 texture = ExtResource("15_13s2k")
 
-[node name="Round3" type="Sprite2D" parent="Canvas/Hud/RoundCountersP2"]
+[node name="Round3" type="Sprite2D" parent="Canvas/Hud/RoundCountersP2" unique_id=742192514]
 position = Vector2(72, 0)
 scale = Vector2(0.33, 0.33)
 texture = ExtResource("15_13s2k")
 
-[node name="Round4" type="Sprite2D" parent="Canvas/Hud/RoundCountersP2"]
+[node name="Round4" type="Sprite2D" parent="Canvas/Hud/RoundCountersP2" unique_id=510034424]
 position = Vector2(108, 0)
 scale = Vector2(0.33, 0.33)
 texture = ExtResource("15_13s2k")
 
-[node name="Round5" type="Sprite2D" parent="Canvas/Hud/RoundCountersP2"]
+[node name="Round5" type="Sprite2D" parent="Canvas/Hud/RoundCountersP2" unique_id=972307986]
 position = Vector2(144, 0)
 scale = Vector2(0.33, 0.33)
 texture = ExtResource("15_13s2k")
 
-[node name="TrainingModeFlag" type="Sprite2D" parent="Canvas/Hud"]
+[node name="TrainingModeFlag" type="Sprite2D" parent="Canvas/Hud" unique_id=1206818390]
 visible = false
 position = Vector2(567, 53)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("21_cgrsi")
 
-[node name="TrainingData" parent="Canvas/Hud" instance=ExtResource("26_1elv8")]
+[node name="TrainingData" parent="Canvas/Hud" unique_id=1350977814 instance=ExtResource("26_1elv8")]
 custom_minimum_size = Vector2(324, 0)
 layout_mode = 1
 offset_left = -162.0
@@ -267,25 +267,25 @@ offset_top = -191.5
 offset_right = 162.0
 offset_bottom = -42.5
 
-[node name="ComboCounter1" type="Sprite2D" parent="Canvas/Hud"]
+[node name="ComboCounter1" type="Sprite2D" parent="Canvas/Hud" unique_id=1357212208]
 position = Vector2(337, 132)
 rotation = -0.207694
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("7_fac75")
 
-[node name="ComboCounter2" type="Sprite2D" parent="Canvas/Hud"]
+[node name="ComboCounter2" type="Sprite2D" parent="Canvas/Hud" unique_id=786585233]
 position = Vector2(790, 130)
 rotation = 0.139626
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("7_fac75")
 
-[node name="SpBar1" type="Node2D" parent="Canvas/Hud"]
+[node name="SpBar1" type="Node2D" parent="Canvas/Hud" unique_id=1524585432]
 position = Vector2(58, 60)
 
-[node name="BrushUnderlay" type="Sprite2D" parent="Canvas/Hud/SpBar1"]
+[node name="BrushUnderlay" type="Sprite2D" parent="Canvas/Hud/SpBar1" unique_id=1610685680]
 texture = ExtResource("20_ra0yn")
 
-[node name="SuperMeter" type="TextureProgressBar" parent="Canvas/Hud/SpBar1"]
+[node name="SuperMeter" type="TextureProgressBar" parent="Canvas/Hud/SpBar1" unique_id=1779808959]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -299,17 +299,17 @@ value = 50.0
 fill_mode = 3
 texture_progress = ExtResource("21_iu523")
 
-[node name="MAX" type="Sprite2D" parent="Canvas/Hud/SpBar1"]
+[node name="MAX" type="Sprite2D" parent="Canvas/Hud/SpBar1" unique_id=2095309635]
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("22_v32x4")
 
-[node name="SpBar2" type="Node2D" parent="Canvas/Hud"]
+[node name="SpBar2" type="Node2D" parent="Canvas/Hud" unique_id=1505757410]
 position = Vector2(1076, 60)
 
-[node name="BrushUnderlay" type="Sprite2D" parent="Canvas/Hud/SpBar2"]
+[node name="BrushUnderlay" type="Sprite2D" parent="Canvas/Hud/SpBar2" unique_id=1408445326]
 texture = ExtResource("20_ra0yn")
 
-[node name="SuperMeter" type="TextureProgressBar" parent="Canvas/Hud/SpBar2"]
+[node name="SuperMeter" type="TextureProgressBar" parent="Canvas/Hud/SpBar2" unique_id=832486311]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -323,42 +323,42 @@ value = 50.0
 fill_mode = 3
 texture_progress = ExtResource("21_iu523")
 
-[node name="MAX" type="Sprite2D" parent="Canvas/Hud/SpBar2"]
+[node name="MAX" type="Sprite2D" parent="Canvas/Hud/SpBar2" unique_id=985346089]
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("22_v32x4")
 
-[node name="Infinity1" type="Sprite2D" parent="Canvas/Hud"]
+[node name="Infinity1" type="Sprite2D" parent="Canvas/Hud" unique_id=142270906]
 visible = false
 position = Vector2(58, 53)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("23_ilvvi")
 
-[node name="Zero1" type="Sprite2D" parent="Canvas/Hud"]
+[node name="Zero1" type="Sprite2D" parent="Canvas/Hud" unique_id=1801156492]
 visible = false
 position = Vector2(58, 53)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("21_nlghf")
 
-[node name="Infinity2" type="Sprite2D" parent="Canvas/Hud"]
+[node name="Infinity2" type="Sprite2D" parent="Canvas/Hud" unique_id=2076678039]
 visible = false
 position = Vector2(1076, 53)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("23_ilvvi")
 
-[node name="Zero2" type="Sprite2D" parent="Canvas/Hud"]
+[node name="Zero2" type="Sprite2D" parent="Canvas/Hud" unique_id=1404193162]
 visible = false
 position = Vector2(1076, 53)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("21_nlghf")
 
-[node name="NetworkStats" type="Control" parent="Canvas"]
+[node name="NetworkStats" type="Control" parent="Canvas" unique_id=574885619]
 visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Player1Name" type="Label" parent="Canvas/NetworkStats"]
+[node name="Player1Name" type="Label" parent="Canvas/NetworkStats" unique_id=881475023]
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 0
 offset_left = 118.0
@@ -368,7 +368,7 @@ offset_bottom = 68.0
 text = "PLAYER1"
 label_settings = SubResource("LabelSettings_6jq71")
 
-[node name="Player2Name" type="Label" parent="Canvas/NetworkStats"]
+[node name="Player2Name" type="Label" parent="Canvas/NetworkStats" unique_id=646664465]
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 1
 anchors_preset = 1
@@ -383,13 +383,13 @@ text = "PLAYER2"
 label_settings = SubResource("LabelSettings_6jq71")
 horizontal_alignment = 2
 
-[node name="ScoreController" type="Control" parent="Canvas/NetworkStats"]
+[node name="ScoreController" type="Control" parent="Canvas/NetworkStats" unique_id=668532329]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("27_fovlu")
 
-[node name="Player1Score" type="Label" parent="Canvas/NetworkStats/ScoreController"]
+[node name="Player1Score" type="Label" parent="Canvas/NetworkStats/ScoreController" unique_id=2140167772]
 custom_minimum_size = Vector2(96, 0)
 layout_mode = 0
 offset_left = 460.0
@@ -400,7 +400,7 @@ text = "0"
 label_settings = SubResource("LabelSettings_evme6")
 horizontal_alignment = 2
 
-[node name="MiddleScoreLevel" type="Label" parent="Canvas/NetworkStats/ScoreController"]
+[node name="MiddleScoreLevel" type="Label" parent="Canvas/NetworkStats/ScoreController" unique_id=2093758960]
 custom_minimum_size = Vector2(96, 0)
 layout_mode = 0
 offset_left = 520.0
@@ -411,7 +411,7 @@ text = "-"
 label_settings = SubResource("LabelSettings_evme6")
 horizontal_alignment = 1
 
-[node name="Player2Score" type="Label" parent="Canvas/NetworkStats/ScoreController"]
+[node name="Player2Score" type="Label" parent="Canvas/NetworkStats/ScoreController" unique_id=569326571]
 custom_minimum_size = Vector2(96, 0)
 layout_mode = 0
 offset_left = 580.0
@@ -421,7 +421,7 @@ offset_bottom = 88.0
 text = "0"
 label_settings = SubResource("LabelSettings_evme6")
 
-[node name="FPS" type="Label" parent="Canvas/NetworkStats/ScoreController"]
+[node name="FPS" type="Label" parent="Canvas/NetworkStats/ScoreController" unique_id=1718741485]
 layout_mode = 0
 offset_left = 507.0
 offset_top = 96.0
@@ -430,10 +430,10 @@ offset_bottom = 119.0
 text = "FPS: 99.99"
 horizontal_alignment = 1
 
-[node name="Characters" type="CanvasLayer" parent="."]
+[node name="Characters" type="CanvasLayer" parent="." unique_id=1840955726]
 follow_viewport_enabled = true
 
-[node name="InstallBackground" type="Sprite2D" parent="Characters"]
+[node name="InstallBackground" type="Sprite2D" parent="Characters" unique_id=1026817186]
 visible = false
 modulate = Color(1, 1, 1, 0.752941)
 z_index = 90
@@ -441,25 +441,25 @@ position = Vector2(566, 320)
 scale = Vector2(2, 2)
 texture = ExtResource("6_7wx2e")
 
-[node name="CharacterParent" type="Node" parent="Characters"]
+[node name="CharacterParent" type="Node" parent="Characters" unique_id=1262561571]
 
-[node name="Character1" parent="Characters/CharacterParent" instance=ExtResource("25_rv40u")]
+[node name="Character1" parent="Characters/CharacterParent" unique_id=170545934 instance=ExtResource("25_rv40u")]
 initialLogicalPosition = Vector2i(250000, 540000)
 
-[node name="Character2" parent="Characters/CharacterParent" instance=ExtResource("25_rv40u")]
+[node name="Character2" parent="Characters/CharacterParent" unique_id=285363704 instance=ExtResource("25_rv40u")]
 initialLogicalPosition = Vector2i(109000, 540000)
 
-[node name="HitSparksParent" type="Node" parent="Characters"]
+[node name="HitSparksParent" type="Node" parent="Characters" unique_id=565194376]
 
-[node name="HitSpark1" parent="Characters/HitSparksParent" instance=ExtResource("27_ubfy6")]
+[node name="HitSpark1" parent="Characters/HitSparksParent" unique_id=1510354850 instance=ExtResource("27_ubfy6")]
 visible = false
 
-[node name="HitSpark2" parent="Characters/HitSparksParent" instance=ExtResource("27_ubfy6")]
+[node name="HitSpark2" parent="Characters/HitSparksParent" unique_id=1214486619 instance=ExtResource("27_ubfy6")]
 visible = false
 
-[node name="SystemMessages" type="CanvasLayer" parent="."]
+[node name="SystemMessages" type="CanvasLayer" parent="." unique_id=1660664982]
 
-[node name="System" type="Control" parent="SystemMessages" node_paths=PackedStringArray("systemMessageSprite", "plasticFoilSprite")]
+[node name="System" type="Control" parent="SystemMessages" unique_id=930386817 node_paths=PackedStringArray("systemMessageSprite", "plasticFoilSprite")]
 custom_minimum_size = Vector2(1134, 636)
 layout_mode = 3
 anchors_preset = 0
@@ -477,16 +477,16 @@ systemMessageSprite = NodePath("Foil/SystemMessage")
 plasticFoilSprite = NodePath("Foil")
 animationPixelsPerTick = 48
 
-[node name="Foil" type="Sprite2D" parent="SystemMessages/System"]
+[node name="Foil" type="Sprite2D" parent="SystemMessages/System" unique_id=2001430945]
 visible = false
 texture = ExtResource("20_3hgdt")
 centered = false
 
-[node name="SystemMessage" type="Sprite2D" parent="SystemMessages/System/Foil"]
+[node name="SystemMessage" type="Sprite2D" parent="SystemMessages/System/Foil" unique_id=580272492]
 position = Vector2(566, 319)
 texture = ExtResource("7_in12c")
 
-[node name="RematchMenuP1" parent="SystemMessages/System" node_paths=PackedStringArray("audioPlayer") instance=ExtResource("34_ifx8l")]
+[node name="RematchMenuP1" parent="SystemMessages/System" unique_id=1506086262 node_paths=PackedStringArray("audioPlayer") instance=ExtResource("34_ifx8l")]
 position = Vector2(160, 360)
 scale = Vector2(0.6, 0.6)
 confirmSound = ExtResource("40_x88d2")
@@ -494,7 +494,7 @@ cancelSound = ExtResource("41_t5yqa")
 cursorSound = ExtResource("42_gjl1h")
 audioPlayer = NodePath("../../../AudioStreamPlayer1")
 
-[node name="RematchMenuP2" parent="SystemMessages/System" node_paths=PackedStringArray("audioPlayer") instance=ExtResource("34_ifx8l")]
+[node name="RematchMenuP2" parent="SystemMessages/System" unique_id=444420454 node_paths=PackedStringArray("audioPlayer") instance=ExtResource("34_ifx8l")]
 position = Vector2(974, 360)
 scale = Vector2(0.6, 0.6)
 confirmSound = ExtResource("40_x88d2")
@@ -502,7 +502,7 @@ cancelSound = ExtResource("41_t5yqa")
 cursorSound = ExtResource("42_gjl1h")
 audioPlayer = NodePath("../../../AudioStreamPlayer2")
 
-[node name="PauseMenu" type="Node2D" parent="SystemMessages" node_paths=PackedStringArray("_optionSprites", "audioPlayer")]
+[node name="PauseMenu" type="Node2D" parent="SystemMessages" unique_id=758408258 node_paths=PackedStringArray("_optionSprites", "audioPlayer")]
 visible = false
 position = Vector2(567, 256)
 scale = Vector2(0.6, 0.6)
@@ -514,29 +514,29 @@ cancelSound = ExtResource("41_t5yqa")
 cursorSound = ExtResource("42_gjl1h")
 audioPlayer = NodePath("../../AudioStreamPlayer1")
 
-[node name="Foil" type="Sprite2D" parent="SystemMessages/PauseMenu"]
+[node name="Foil" type="Sprite2D" parent="SystemMessages/PauseMenu" unique_id=1276169774]
 position = Vector2(-945, -426.667)
 scale = Vector2(1.66667, 1.66667)
 texture = ExtResource("20_3hgdt")
 centered = false
 
-[node name="Quit" type="Sprite2D" parent="SystemMessages/PauseMenu"]
+[node name="Quit" type="Sprite2D" parent="SystemMessages/PauseMenu" unique_id=1845199608]
 texture = ExtResource("36_ofd7y")
 
-[node name="No" type="Sprite2D" parent="SystemMessages/PauseMenu"]
+[node name="No" type="Sprite2D" parent="SystemMessages/PauseMenu" unique_id=1579574487]
 position = Vector2(0, 144)
 texture = ExtResource("37_nhrr2")
 
-[node name="Yes" type="Sprite2D" parent="SystemMessages/PauseMenu"]
+[node name="Yes" type="Sprite2D" parent="SystemMessages/PauseMenu" unique_id=946890869]
 position = Vector2(0, 288)
 texture = ExtResource("38_dl2q0")
 
-[node name="AudioStreamPlayer1" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer1" type="AudioStreamPlayer" parent="." unique_id=1182947227]
 
-[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=440676650]
 
-[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1053779634]
 stream = ExtResource("47_w0k6i")
 
-[node name="SystemPlayer" type="AudioStreamPlayer" parent="."]
+[node name="SystemPlayer" type="AudioStreamPlayer" parent="." unique_id=305370949]
 stream = ExtResource("47_mrmm6")

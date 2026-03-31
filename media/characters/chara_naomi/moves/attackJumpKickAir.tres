@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="CharacterMove" load_steps=6 format=3 uid="uid://byjs0ny75vxos"]
+[gd_resource type="Resource" script_class="CharacterMove" format=3 uid="uid://byjs0ny75vxos"]
 
-[ext_resource type="Script" path="res://scripts/move.gd" id="1_ovsyd"]
+[ext_resource type="Script" uid="uid://icbgusas487e" path="res://scripts/cancelRoute.gd" id="1_3i8nc"]
+[ext_resource type="Script" uid="uid://d1m1a6oxxr32u" path="res://scripts/move.gd" id="1_ovsyd"]
 [ext_resource type="Resource" uid="uid://b20sqchf2s4nv" path="res://media/characters/chara_naomi/moves/cancels/to_down_spike_hit.tres" id="1_vpasl"]
-[ext_resource type="Script" path="res://scripts/soundAtFrame.gd" id="3_2sri6"]
+[ext_resource type="Script" uid="uid://cqnlfrsyrn4wo" path="res://scripts/soundAtFrame.gd" id="3_2sri6"]
 [ext_resource type="AudioStream" uid="uid://dwaq6pn2he1cx" path="res://media/sounds/swing4.wav" id="4_kov7y"]
 
 [sub_resource type="Resource" id="Resource_wsx70"]
@@ -10,41 +11,20 @@ script = ExtResource("3_2sri6")
 soundRes = ExtResource("4_kov7y")
 frame = 5
 pitch = 1.5
-soundIdString = ""
 
 [resource]
 script = ExtResource("1_ovsyd")
 characterState = 1
 internalName = "attackJumpKickAir"
-displayName = ""
 animationName = "attack_jumpKick_air"
 startingFrame = 3
 endingFrame = 24
-isHitStunState = false
-loop = false
-canTurnMidMove = false
 logicalVelocityPerFrame = Vector2i(30000, -20000)
 logicalAccelerationPerFrame = Vector2i(-500, 3000)
 keepMomentumPercent = 50
-spawnProjectileAtFrame = {}
-canGainMeter = true
-meterCost = 0
-canMeterBreak = false
-forcedMeterBreak = false
-canBeUsedBeforeRoundBegins = false
-canBeUsedAfterRoundEnds = false
-requiresInfinityInstall = false
-requiresZeroInstall = false
-requiresAnyInstall = false
-forbiddenButtons = Array[int]([])
 bufferStartLeniency = 5
 bufferLengthLeniency = 12
-useRawBuffer = false
 input = Array[int]([1, 5, 4, 16])
 inputVariant1 = Array[int]([1, 5, 4, 16384])
-inputVariant2 = Array[int]([])
-inputVariant3 = Array[int]([])
-cancelRoutes = Array[Resource("res://scripts/cancelRoute.gd")]([ExtResource("1_vpasl")])
-guardFrames = Vector2i(-1, -1)
+cancelRoutes = Array[ExtResource("1_3i8nc")]([ExtResource("1_vpasl")])
 soundsAtFrame = Array[ExtResource("3_2sri6")]([SubResource("Resource_wsx70")])
-timestopFrames = 0

@@ -1,42 +1,21 @@
-[gd_resource type="Resource" script_class="CharacterMove" load_steps=4 format=3 uid="uid://dql61k4lwv4t8"]
+[gd_resource type="Resource" script_class="CharacterMove" format=3 uid="uid://dql61k4lwv4t8"]
 
+[ext_resource type="Script" uid="uid://icbgusas487e" path="res://scripts/cancelRoute.gd" id="1_8w4pr"]
 [ext_resource type="Resource" uid="uid://b2oxxj8ohxgew" path="res://media/characters/all_chara_common/moves/cancels/to_kd.tres" id="1_kx16r"]
-[ext_resource type="Script" path="res://scripts/move.gd" id="2_0yi8f"]
+[ext_resource type="Script" uid="uid://d1m1a6oxxr32u" path="res://scripts/move.gd" id="2_0yi8f"]
 [ext_resource type="Resource" uid="uid://dy3fqmo8k2f2y" path="res://media/sounds/knockdown_sound.tres" id="3_ouwkc"]
+[ext_resource type="Script" uid="uid://cqnlfrsyrn4wo" path="res://scripts/soundAtFrame.gd" id="4_mobeo"]
 
 [resource]
 script = ExtResource("2_0yi8f")
 characterState = 1
 internalName = "wallsplat"
-displayName = ""
 animationName = "wallsplat"
-startingFrame = 0
 endingFrame = 40
 isHitStunState = true
 loop = true
-canTurnMidMove = false
 logicalVelocityPerFrame = Vector2i(-200000, 3000)
 logicalAccelerationPerFrame = Vector2i(0, 1000)
-keepMomentumPercent = 0
-spawnProjectileAtFrame = {}
-canGainMeter = true
-meterCost = 0
-canMeterBreak = false
-forcedMeterBreak = false
 canBeUsedBeforeRoundBegins = true
-canBeUsedAfterRoundEnds = false
-requiresInfinityInstall = false
-requiresZeroInstall = false
-requiresAnyInstall = false
-forbiddenButtons = Array[int]([])
-bufferStartLeniency = 3
-bufferLengthLeniency = 10
-useRawBuffer = false
-input = Array[int]([])
-inputVariant1 = Array[int]([])
-inputVariant2 = Array[int]([])
-inputVariant3 = Array[int]([])
-cancelRoutes = Array[Resource("res://scripts/cancelRoute.gd")]([ExtResource("1_kx16r")])
-guardFrames = Vector2i(-1, -1)
-soundsAtFrame = Array[Resource("res://scripts/soundAtFrame.gd")]([ExtResource("3_ouwkc")])
-timestopFrames = 0
+cancelRoutes = Array[ExtResource("1_8w4pr")]([ExtResource("1_kx16r")])
+soundsAtFrame = Array[ExtResource("4_mobeo")]([ExtResource("3_ouwkc")])

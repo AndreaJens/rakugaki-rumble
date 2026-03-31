@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://vf3gjk5tt6ih"]
+[gd_scene format=3 uid="uid://vf3gjk5tt6ih"]
 
-[ext_resource type="Script" path="res://addons/godot-rollback-netcode/log_inspector/FrameDataGraph.gd" id="1"]
+[ext_resource type="Script" uid="uid://brwmfdtgvkwia" path="res://addons/godot-rollback-netcode/log_inspector/FrameDataGraph.gd" id="1"]
 [ext_resource type="PackedScene" path="res://addons/godot-rollback-netcode/log_inspector/FrameDataGraphCanvas.tscn" id="2"]
 
-[node name="FrameDataGraph" type="VBoxContainer"]
+[node name="FrameDataGraph" type="VBoxContainer" unique_id=1025074312]
 clip_contents = true
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,10 +11,10 @@ anchor_bottom = 1.0
 size_flags_vertical = 3
 script = ExtResource("1")
 
-[node name="Canvas" parent="." instance=ExtResource("2")]
+[node name="Canvas" parent="." unique_id=868349432 instance=ExtResource("2")]
 layout_mode = 2
 
-[node name="ScrollBar" type="HScrollBar" parent="."]
+[node name="ScrollBar" type="HScrollBar" parent="." unique_id=23998519]
 layout_mode = 2
 
 [connection signal="cursor_time_changed" from="Canvas" to="." method="_on_Canvas_cursor_time_changed"]

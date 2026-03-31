@@ -1,42 +1,22 @@
-[gd_resource type="Resource" script_class="CharacterMove" load_steps=4 format=3 uid="uid://b4iddv07638e1"]
+[gd_resource type="Resource" script_class="CharacterMove" format=3 uid="uid://b4iddv07638e1"]
 
+[ext_resource type="Script" uid="uid://icbgusas487e" path="res://scripts/cancelRoute.gd" id="1_cwxc0"]
 [ext_resource type="Resource" uid="uid://c5bousk26xbs8" path="res://media/characters/all_chara_common/moves/cancels/to_hkd.tres" id="1_la5dd"]
-[ext_resource type="Script" path="res://scripts/move.gd" id="2_otgah"]
+[ext_resource type="Script" uid="uid://d1m1a6oxxr32u" path="res://scripts/move.gd" id="2_otgah"]
 [ext_resource type="Resource" uid="uid://cbdupvfian684" path="res://media/sounds/hit_spike.tres" id="3_e3jy3"]
+[ext_resource type="Script" uid="uid://cqnlfrsyrn4wo" path="res://scripts/soundAtFrame.gd" id="4_5hjne"]
 
 [resource]
 script = ExtResource("2_otgah")
 characterState = 1
 internalName = "hurtSpike"
-displayName = ""
 animationName = "hurtSpike"
-startingFrame = 0
 endingFrame = 40
 isHitStunState = true
 loop = true
-canTurnMidMove = false
 logicalVelocityPerFrame = Vector2i(0, 40000)
 logicalAccelerationPerFrame = Vector2i(0, 2500)
-keepMomentumPercent = 0
-spawnProjectileAtFrame = {}
-canGainMeter = true
-meterCost = 0
-canMeterBreak = false
-forcedMeterBreak = false
-canBeUsedBeforeRoundBegins = false
-canBeUsedAfterRoundEnds = false
-requiresInfinityInstall = false
-requiresZeroInstall = false
-requiresAnyInstall = false
-forbiddenButtons = Array[int]([])
 bufferStartLeniency = 0
 bufferLengthLeniency = 0
-useRawBuffer = false
-input = Array[int]([])
-inputVariant1 = Array[int]([])
-inputVariant2 = Array[int]([])
-inputVariant3 = Array[int]([])
-cancelRoutes = Array[Resource("res://scripts/cancelRoute.gd")]([ExtResource("1_la5dd")])
-guardFrames = Vector2i(-1, -1)
-soundsAtFrame = Array[Resource("res://scripts/soundAtFrame.gd")]([ExtResource("3_e3jy3")])
-timestopFrames = 0
+cancelRoutes = Array[ExtResource("1_cwxc0")]([ExtResource("1_la5dd")])
+soundsAtFrame = Array[ExtResource("4_5hjne")]([ExtResource("3_e3jy3")])

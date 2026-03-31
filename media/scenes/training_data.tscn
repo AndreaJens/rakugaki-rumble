@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://dn21r3h6xh115"]
+[gd_scene format=3 uid="uid://dn21r3h6xh115"]
 
-[ext_resource type="Script" path="res://scripts/TrainingData.gd" id="1_wbbxw"]
+[ext_resource type="Script" uid="uid://8lwtse5pwpiq" path="res://scripts/TrainingData.gd" id="1_wbbxw"]
 [ext_resource type="LabelSettings" uid="uid://6wfgdmwf7gy5" path="res://media/hud/training_data_label_settings.tres" id="2_yqmqq"]
 
-[node name="TrainingData" type="Control"]
+[node name="TrainingData" type="Control" unique_id=897687020]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -18,25 +18,25 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_wbbxw")
 
-[node name="BKG" type="ColorRect" parent="."]
+[node name="BKG" type="ColorRect" parent="." unique_id=1550394289]
 layout_mode = 0
 offset_right = 324.0
 offset_bottom = 149.0
 color = Color(0.34902, 0.34902, 0.34902, 0.313726)
 
-[node name="Grid" type="GridContainer" parent="."]
+[node name="Grid" type="GridContainer" parent="." unique_id=582469895]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 columns = 2
 
-[node name="CurrentComboLabel" type="Label" parent="Grid"]
+[node name="CurrentComboLabel" type="Label" parent="Grid" unique_id=642311588]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 text = "Hits"
 label_settings = ExtResource("2_yqmqq")
 
-[node name="CurrentComboCountLabel" type="Label" parent="Grid"]
+[node name="CurrentComboCountLabel" type="Label" parent="Grid" unique_id=332242239]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 text = "0
@@ -44,13 +44,13 @@ text = "0
 label_settings = ExtResource("2_yqmqq")
 horizontal_alignment = 2
 
-[node name="MaxComboLabel" type="Label" parent="Grid"]
+[node name="MaxComboLabel" type="Label" parent="Grid" unique_id=19977643]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 text = "Max Hits"
 label_settings = ExtResource("2_yqmqq")
 
-[node name="MaxComboCountLabel" type="Label" parent="Grid"]
+[node name="MaxComboCountLabel" type="Label" parent="Grid" unique_id=942225714]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 text = "0
@@ -58,13 +58,13 @@ text = "0
 label_settings = ExtResource("2_yqmqq")
 horizontal_alignment = 2
 
-[node name="ComboDamageLabel" type="Label" parent="Grid"]
+[node name="ComboDamageLabel" type="Label" parent="Grid" unique_id=1228663036]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 text = "Combo Dmg"
 label_settings = ExtResource("2_yqmqq")
 
-[node name="ComboDamageValueLabel" type="Label" parent="Grid"]
+[node name="ComboDamageValueLabel" type="Label" parent="Grid" unique_id=1020249208]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 text = "0
@@ -72,13 +72,13 @@ text = "0
 label_settings = ExtResource("2_yqmqq")
 horizontal_alignment = 2
 
-[node name="MaxComboDamageLabel" type="Label" parent="Grid"]
+[node name="MaxComboDamageLabel" type="Label" parent="Grid" unique_id=525598371]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 text = "Max Dmg"
 label_settings = ExtResource("2_yqmqq")
 
-[node name="MaxComboDamageValueLabel" type="Label" parent="Grid"]
+[node name="MaxComboDamageValueLabel" type="Label" parent="Grid" unique_id=1626664177]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 text = "0

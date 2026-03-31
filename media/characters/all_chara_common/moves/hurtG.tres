@@ -1,41 +1,18 @@
-[gd_resource type="Resource" script_class="CharacterMove" load_steps=3 format=3 uid="uid://kx1qs1828ggs"]
+[gd_resource type="Resource" script_class="CharacterMove" format=3 uid="uid://kx1qs1828ggs"]
 
-[ext_resource type="Script" path="res://scripts/move.gd" id="1_2evup"]
+[ext_resource type="Script" uid="uid://d1m1a6oxxr32u" path="res://scripts/move.gd" id="1_2evup"]
+[ext_resource type="Script" uid="uid://icbgusas487e" path="res://scripts/cancelRoute.gd" id="1_sxfit"]
 [ext_resource type="Resource" uid="uid://cyhkshchsmkmx" path="res://media/sounds/hit_ground.tres" id="2_7s4lg"]
+[ext_resource type="Script" uid="uid://cqnlfrsyrn4wo" path="res://scripts/soundAtFrame.gd" id="3_3rnp3"]
 
 [resource]
 script = ExtResource("1_2evup")
-characterState = 0
 internalName = "hurtG"
-displayName = ""
 animationName = "hurtGround"
-startingFrame = 0
 endingFrame = 18
 isHitStunState = true
-loop = false
-canTurnMidMove = false
 logicalVelocityPerFrame = Vector2i(-7000, -15000)
 logicalAccelerationPerFrame = Vector2i(0, 2000)
-keepMomentumPercent = 0
-spawnProjectileAtFrame = {}
-canGainMeter = true
-meterCost = 0
-canMeterBreak = false
-forcedMeterBreak = false
-canBeUsedBeforeRoundBegins = false
-canBeUsedAfterRoundEnds = false
-requiresInfinityInstall = false
-requiresZeroInstall = false
-requiresAnyInstall = false
-forbiddenButtons = Array[int]([])
 bufferStartLeniency = 0
 bufferLengthLeniency = 0
-useRawBuffer = false
-input = Array[int]([])
-inputVariant1 = Array[int]([])
-inputVariant2 = Array[int]([])
-inputVariant3 = Array[int]([])
-cancelRoutes = Array[Resource("res://scripts/cancelRoute.gd")]([])
-guardFrames = Vector2i(-1, -1)
-soundsAtFrame = Array[Resource("res://scripts/soundAtFrame.gd")]([ExtResource("2_7s4lg")])
-timestopFrames = 0
+soundsAtFrame = Array[ExtResource("3_3rnp3")]([ExtResource("2_7s4lg")])
