@@ -1,20 +1,20 @@
-[gd_scene load_steps=8 format=3 uid="uid://bvrseqwr8eytr"]
+[gd_scene format=3 uid="uid://bvrseqwr8eytr"]
 
-[ext_resource type="Script" path="res://scripts/character.gd" id="1_1q0h5"]
-[ext_resource type="Script" path="res://scripts/characterState.gd" id="3_jdgsp"]
-[ext_resource type="Script" path="res://addons/godot-rollback-netcode/NetworkAnimationPlayer.gd" id="3_v4gda"]
+[ext_resource type="Script" uid="uid://befixvwragqhe" path="res://scripts/character.gd" id="1_1q0h5"]
+[ext_resource type="Script" uid="uid://cgsjh36fbqlip" path="res://scripts/characterState.gd" id="3_jdgsp"]
+[ext_resource type="Script" uid="uid://detyj767mj3hl" path="res://addons/godot-rollback-netcode/NetworkAnimationPlayer.gd" id="3_v4gda"]
 [ext_resource type="PackedScene" uid="uid://b085eskbejvl0" path="res://media/characters/all_chara_common/projectile_blueprint.tscn" id="7_t3qo0"]
 [ext_resource type="PackedScene" uid="uid://cy2ewlewinwbv" path="res://media/logic/HitBox.tscn" id="27_tfmq8"]
 [ext_resource type="PackedScene" uid="uid://cbaqvnlrwjidk" path="res://media/logic/HurtBox.tscn" id="28_hw38u"]
 [ext_resource type="PackedScene" uid="uid://c5k34hfd8kc10" path="res://media/logic/PushBox.tscn" id="29_6i8xr"]
 
-[node name="Character" type="Node2D"]
+[node name="Character" type="Node2D" unique_id=944352760]
 script = ExtResource("1_1q0h5")
 
-[node name="CharacterState" type="Node" parent="."]
+[node name="CharacterState" type="Node" parent="." unique_id=606356188]
 script = ExtResource("3_jdgsp")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1676282062]
 z_index = 100
 texture_filter = 6
 scale = Vector2(0.6, 0.6)
@@ -23,56 +23,56 @@ hframes = 4
 vframes = 4
 frame = 13
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1469473451]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2105101436]
 deterministic = true
 speed_scale = 0.0
 script = ExtResource("3_v4gda")
 auto_reset = false
 
-[node name="HitBoxes" type="Node2D" parent="."]
+[node name="HitBoxes" type="Node2D" parent="." unique_id=275720434]
 
-[node name="HitBox" parent="HitBoxes" instance=ExtResource("27_tfmq8")]
+[node name="HitBox" parent="HitBoxes" unique_id=1710953135 instance=ExtResource("27_tfmq8")]
 moveReactionOnHitGround = "hurtG"
 damage = 12000
 boxSize = Rect2i(150000, -200000, 300000, 300000)
 
-[node name="HitBox2" parent="HitBoxes" instance=ExtResource("27_tfmq8")]
+[node name="HitBox2" parent="HitBoxes" unique_id=779588867 instance=ExtResource("27_tfmq8")]
 
-[node name="HitBox3" parent="HitBoxes" instance=ExtResource("27_tfmq8")]
+[node name="HitBox3" parent="HitBoxes" unique_id=864132493 instance=ExtResource("27_tfmq8")]
 
-[node name="HitBox4" parent="HitBoxes" instance=ExtResource("27_tfmq8")]
+[node name="HitBox4" parent="HitBoxes" unique_id=877696039 instance=ExtResource("27_tfmq8")]
 
-[node name="HitBox5" parent="HitBoxes" instance=ExtResource("27_tfmq8")]
+[node name="HitBox5" parent="HitBoxes" unique_id=1435798426 instance=ExtResource("27_tfmq8")]
 
-[node name="HurtBoxes" type="Node2D" parent="."]
+[node name="HurtBoxes" type="Node2D" parent="." unique_id=1548411510]
 
-[node name="HurtBox" parent="HurtBoxes" instance=ExtResource("28_hw38u")]
+[node name="HurtBox" parent="HurtBoxes" unique_id=806420448 instance=ExtResource("28_hw38u")]
 boxSize = Rect2i(-50000, -165000, 250000, 320000)
 
-[node name="HurtBox2" parent="HurtBoxes" instance=ExtResource("28_hw38u")]
+[node name="HurtBox2" parent="HurtBoxes" unique_id=979920706 instance=ExtResource("28_hw38u")]
 boxSize = Rect2i(270000, -200000, 200000, 200000)
 
-[node name="HurtBox3" parent="HurtBoxes" instance=ExtResource("28_hw38u")]
+[node name="HurtBox3" parent="HurtBoxes" unique_id=116747901 instance=ExtResource("28_hw38u")]
 
-[node name="HurtBox4" parent="HurtBoxes" instance=ExtResource("28_hw38u")]
+[node name="HurtBox4" parent="HurtBoxes" unique_id=2098275498 instance=ExtResource("28_hw38u")]
 
-[node name="HurtBox5" parent="HurtBoxes" instance=ExtResource("28_hw38u")]
+[node name="HurtBox5" parent="HurtBoxes" unique_id=709085422 instance=ExtResource("28_hw38u")]
 
-[node name="PushBox" parent="." instance=ExtResource("29_6i8xr")]
+[node name="PushBox" parent="." unique_id=1054752807 instance=ExtResource("29_6i8xr")]
 boxSize = Rect2i(0, -120000, 200000, 250000)
 
-[node name="Projectiles" type="Node" parent="."]
+[node name="Projectiles" type="Node" parent="." unique_id=872078933]
 
-[node name="Projectile1" parent="Projectiles" instance=ExtResource("7_t3qo0")]
+[node name="Projectile1" parent="Projectiles" unique_id=278843547 instance=ExtResource("7_t3qo0")]
 visible = false
 
-[node name="Projectile2" parent="Projectiles" instance=ExtResource("7_t3qo0")]
+[node name="Projectile2" parent="Projectiles" unique_id=1598425871 instance=ExtResource("7_t3qo0")]
 visible = false
 
-[node name="Projectile3" parent="Projectiles" instance=ExtResource("7_t3qo0")]
+[node name="Projectile3" parent="Projectiles" unique_id=304215519 instance=ExtResource("7_t3qo0")]
 visible = false
 
-[node name="Projectile4" parent="Projectiles" instance=ExtResource("7_t3qo0")]
+[node name="Projectile4" parent="Projectiles" unique_id=1050240422 instance=ExtResource("7_t3qo0")]
 visible = false

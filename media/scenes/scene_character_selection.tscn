@@ -1,8 +1,8 @@
-[gd_scene load_steps=22 format=3 uid="uid://dtrh7m0aho8ro"]
+[gd_scene format=3 uid="uid://dtrh7m0aho8ro"]
 
-[ext_resource type="Script" path="res://scripts/scene_character_selection.gd" id="1_edawh"]
+[ext_resource type="Script" uid="uid://dxvdfqgk0tpsm" path="res://scripts/scene_character_selection.gd" id="1_edawh"]
 [ext_resource type="Texture2D" uid="uid://22d6uosuodhe" path="res://media/stages/stage_grid/backgroundFull.jpg" id="2_p7346"]
-[ext_resource type="Script" path="res://scripts/generic_menu.gd" id="3_6r5vb"]
+[ext_resource type="Script" uid="uid://byx60oh66wpgk" path="res://scripts/generic_menu.gd" id="3_6r5vb"]
 [ext_resource type="Texture2D" uid="uid://biqsyab6d0hdo" path="res://media/stages/stage_grid/background2Full.jpg" id="3_jjxib"]
 [ext_resource type="Texture2D" uid="uid://hwaygmm85wyd" path="res://media/hud/systemMessages/VS_pvp.png" id="4_356su"]
 [ext_resource type="Texture2D" uid="uid://dpbb30jc0c643" path="res://media/hud/systemMessages/VS.png" id="4_r42vn"]
@@ -15,14 +15,14 @@
 [ext_resource type="AudioStream" uid="uid://bunktu7qgd2je" path="res://media/sounds/dash.wav" id="7_i3w16"]
 [ext_resource type="Texture2D" uid="uid://c8k5hy3ln56n0" path="res://media/characters/chara_whitechapel/sprites/name.png" id="7_ik5nw"]
 [ext_resource type="Texture2D" uid="uid://ccjnvpqysrbmc" path="res://media/hud/systemMessages/VS_CPU.png" id="10_fqwp7"]
-[ext_resource type="Script" path="res://scripts/DifficultySelector.gd" id="11_3bqfq"]
+[ext_resource type="Script" uid="uid://b7fbgw1ye5rs" path="res://scripts/DifficultySelector.gd" id="11_3bqfq"]
 [ext_resource type="Texture2D" uid="uid://dvwk3e0pxtdrc" path="res://media/hud/systemMessages/ARW_LEFT.png" id="12_31ffs"]
 [ext_resource type="Texture2D" uid="uid://bw2yaye62io5g" path="res://media/hud/systemMessages/MID.png" id="13_d780o"]
 [ext_resource type="Texture2D" uid="uid://badfefo13ku17" path="res://media/hud/systemMessages/ARW_RIGHT.png" id="13_hjom3"]
 [ext_resource type="Texture2D" uid="uid://cswb6yt8b3ubw" path="res://media/hud/systemMessages/EASY.png" id="14_8mmar"]
 [ext_resource type="Texture2D" uid="uid://dr5y4da1dsix" path="res://media/hud/systemMessages/HARD.png" id="14_bncoc"]
 
-[node name="SceneCharacterSelection" type="Node2D" node_paths=PackedStringArray("_menu_p1", "_menu_p2", "_difficultySelector")]
+[node name="SceneCharacterSelection" type="Node2D" unique_id=1132719267 node_paths=PackedStringArray("_menu_p1", "_menu_p2", "_difficultySelector")]
 script = ExtResource("1_edawh")
 _menu_p1 = NodePath("MenuP1")
 _menu_p2 = NodePath("MenuP2")
@@ -30,14 +30,14 @@ _difficultySelector = NodePath("VSCPU_Banner/DifficultySelector")
 _stageBackgrounds = Array[Texture2D]([ExtResource("2_p7346"), ExtResource("3_jjxib")])
 pvpTexture = ExtResource("4_356su")
 
-[node name="Stage" type="Node2D" parent="."]
+[node name="Stage" type="Node2D" parent="." unique_id=126252355]
 
-[node name="StageSprite" type="Sprite2D" parent="Stage"]
+[node name="StageSprite" type="Sprite2D" parent="Stage" unique_id=1206684535]
 position = Vector2(567, 318)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("2_p7346")
 
-[node name="MenuP1" type="Node2D" parent="." node_paths=PackedStringArray("_optionSprites", "audioPlayer")]
+[node name="MenuP1" type="Node2D" parent="." unique_id=434741552 node_paths=PackedStringArray("_optionSprites", "audioPlayer")]
 position = Vector2(283, 318)
 scale = Vector2(0.6, 0.6)
 script = ExtResource("3_6r5vb")
@@ -47,22 +47,22 @@ cancelSound = ExtResource("6_46jdh")
 cursorSound = ExtResource("7_i3w16")
 audioPlayer = NodePath("../AudioStreamPlayer1")
 
-[node name="Naomi" type="Sprite2D" parent="MenuP1"]
+[node name="Naomi" type="Sprite2D" parent="MenuP1" unique_id=1204396748]
 texture = ExtResource("4_y8r6v")
 
-[node name="Rho-Zetta" type="Sprite2D" parent="MenuP1"]
+[node name="Rho-Zetta" type="Sprite2D" parent="MenuP1" unique_id=601360379]
 position = Vector2(0, 120)
 texture = ExtResource("5_gpk7r")
 
-[node name="Gridd" type="Sprite2D" parent="MenuP1"]
+[node name="Gridd" type="Sprite2D" parent="MenuP1" unique_id=1728240590]
 position = Vector2(0, 240)
 texture = ExtResource("6_cx8ss")
 
-[node name="Whitechapel" type="Sprite2D" parent="MenuP1"]
+[node name="Whitechapel" type="Sprite2D" parent="MenuP1" unique_id=1773537524]
 position = Vector2(0, 360)
 texture = ExtResource("7_ik5nw")
 
-[node name="MenuP2" type="Node2D" parent="." node_paths=PackedStringArray("_optionSprites", "audioPlayer")]
+[node name="MenuP2" type="Node2D" parent="." unique_id=1952795962 node_paths=PackedStringArray("_optionSprites", "audioPlayer")]
 position = Vector2(850, 318)
 scale = Vector2(0.6, 0.6)
 script = ExtResource("3_6r5vb")
@@ -72,36 +72,36 @@ cancelSound = ExtResource("6_46jdh")
 cursorSound = ExtResource("7_i3w16")
 audioPlayer = NodePath("../AudioStreamPlayer2")
 
-[node name="Naomi" type="Sprite2D" parent="MenuP2"]
+[node name="Naomi" type="Sprite2D" parent="MenuP2" unique_id=1058799532]
 texture = ExtResource("4_y8r6v")
 
-[node name="Rho-Zetta" type="Sprite2D" parent="MenuP2"]
+[node name="Rho-Zetta" type="Sprite2D" parent="MenuP2" unique_id=96246783]
 position = Vector2(0, 120)
 texture = ExtResource("5_gpk7r")
 
-[node name="Gridd" type="Sprite2D" parent="MenuP2"]
+[node name="Gridd" type="Sprite2D" parent="MenuP2" unique_id=2008000667]
 position = Vector2(0, 240)
 texture = ExtResource("6_cx8ss")
 
-[node name="Whitechapel" type="Sprite2D" parent="MenuP2"]
+[node name="Whitechapel" type="Sprite2D" parent="MenuP2" unique_id=73129050]
 position = Vector2(0, 360)
 texture = ExtResource("7_ik5nw")
 
-[node name="VS" type="Sprite2D" parent="."]
+[node name="VS" type="Sprite2D" parent="." unique_id=1971041670]
 position = Vector2(567, 390)
 texture = ExtResource("4_r42vn")
 
-[node name="Logo" type="Sprite2D" parent="."]
+[node name="Logo" type="Sprite2D" parent="." unique_id=403840625]
 position = Vector2(567, 128)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("7_14fs6")
 
-[node name="VSCPU_Banner" type="Sprite2D" parent="."]
+[node name="VSCPU_Banner" type="Sprite2D" parent="." unique_id=1852427868]
 visible = false
 position = Vector2(567, 75)
 texture = ExtResource("10_fqwp7")
 
-[node name="DifficultySelector" type="Node2D" parent="VSCPU_Banner" node_paths=PackedStringArray("audioPlayer")]
+[node name="DifficultySelector" type="Node2D" parent="VSCPU_Banner" unique_id=1560399911 node_paths=PackedStringArray("audioPlayer")]
 visible = false
 position = Vector2(0, 128)
 scale = Vector2(0.6, 0.6)
@@ -110,17 +110,17 @@ textures = Array[Texture2D]([ExtResource("14_8mmar"), ExtResource("13_d780o"), E
 cursorSound = ExtResource("7_i3w16")
 audioPlayer = NodePath("../../AudioStreamPlayer1")
 
-[node name="ArrowLeft" type="Sprite2D" parent="VSCPU_Banner/DifficultySelector"]
+[node name="ArrowLeft" type="Sprite2D" parent="VSCPU_Banner/DifficultySelector" unique_id=1900386539]
 position = Vector2(-200, 0)
 texture = ExtResource("12_31ffs")
 
-[node name="ArrowRight" type="Sprite2D" parent="VSCPU_Banner/DifficultySelector"]
+[node name="ArrowRight" type="Sprite2D" parent="VSCPU_Banner/DifficultySelector" unique_id=1822415710]
 position = Vector2(200, 0)
 texture = ExtResource("13_hjom3")
 
-[node name="DifficultyLabel" type="Sprite2D" parent="VSCPU_Banner/DifficultySelector"]
+[node name="DifficultyLabel" type="Sprite2D" parent="VSCPU_Banner/DifficultySelector" unique_id=2005308771]
 texture = ExtResource("14_8mmar")
 
-[node name="AudioStreamPlayer1" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer1" type="AudioStreamPlayer" parent="." unique_id=1352767559]
 
-[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=57316569]

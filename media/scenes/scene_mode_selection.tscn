@@ -1,9 +1,9 @@
-[gd_scene load_steps=16 format=3 uid="uid://dp367r3taipby"]
+[gd_scene format=3 uid="uid://dp367r3taipby"]
 
 [ext_resource type="Texture2D" uid="uid://22d6uosuodhe" path="res://media/stages/stage_grid/backgroundFull.jpg" id="1_wfwob"]
-[ext_resource type="Script" path="res://scripts/scene_mode_selection.gd" id="1_y3ctb"]
+[ext_resource type="Script" uid="uid://bge2oopwa68ee" path="res://scripts/scene_mode_selection.gd" id="1_y3ctb"]
 [ext_resource type="Texture2D" uid="uid://dpbb30jc0c643" path="res://media/hud/systemMessages/VS.png" id="2_3rork"]
-[ext_resource type="Script" path="res://scripts/generic_menu.gd" id="2_gwhym"]
+[ext_resource type="Script" uid="uid://byx60oh66wpgk" path="res://scripts/generic_menu.gd" id="2_gwhym"]
 [ext_resource type="AudioStream" uid="uid://bmxn7ajrnpcr5" path="res://media/sounds/confirm.wav" id="4_n1mfe"]
 [ext_resource type="AudioStream" uid="uid://bhi3kjdd6mscw" path="res://media/sounds/dash2.wav" id="5_snb4h"]
 [ext_resource type="Texture2D" uid="uid://dk3eqei0kdrkh" path="res://media/hud/systemMessages/training.png" id="5_wu30r"]
@@ -16,17 +16,17 @@
 [ext_resource type="Texture2D" uid="uid://kihwuwerlk2w" path="res://media/hud/systemMessages/VS_cvc.png" id="13_bx8op"]
 [ext_resource type="Texture2D" uid="uid://61tjtujg34cw" path="res://media/hud/systemMessages/BACK.png" id="14_ta0ax"]
 
-[node name="SceneModeSelection" type="Node2D"]
+[node name="SceneModeSelection" type="Node2D" unique_id=314230685]
 script = ExtResource("1_y3ctb")
 
-[node name="Stage" type="Node2D" parent="."]
+[node name="Stage" type="Node2D" parent="." unique_id=1599259157]
 
-[node name="StageSprite" type="Sprite2D" parent="Stage"]
+[node name="StageSprite" type="Sprite2D" parent="Stage" unique_id=701282726]
 position = Vector2(567, 318)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("1_wfwob")
 
-[node name="Menu" type="Node2D" parent="." node_paths=PackedStringArray("_optionSprites", "audioPlayer")]
+[node name="Menu" type="Node2D" parent="." unique_id=1707203232 node_paths=PackedStringArray("_optionSprites", "audioPlayer")]
 position = Vector2(567, 376)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("2_gwhym")
@@ -36,22 +36,22 @@ cancelSound = ExtResource("5_snb4h")
 cursorSound = ExtResource("6_77r4q")
 audioPlayer = NodePath("../AudioStreamPlayer")
 
-[node name="VS" type="Sprite2D" parent="Menu"]
+[node name="VS" type="Sprite2D" parent="Menu" unique_id=2102790819]
 texture = ExtResource("2_3rork")
 
-[node name="Training" type="Sprite2D" parent="Menu"]
+[node name="Training" type="Sprite2D" parent="Menu" unique_id=1579106498]
 position = Vector2(0, 144)
 texture = ExtResource("5_wu30r")
 
-[node name="Online" type="Sprite2D" parent="Menu"]
+[node name="Online" type="Sprite2D" parent="Menu" unique_id=301015156]
 position = Vector2(0, 288)
 texture = ExtResource("6_j11hg")
 
-[node name="Settings" type="Sprite2D" parent="Menu"]
+[node name="Settings" type="Sprite2D" parent="Menu" unique_id=1965550221]
 position = Vector2(0, 432)
 texture = ExtResource("10_lo4dy")
 
-[node name="VS_Menu" type="Node2D" parent="." node_paths=PackedStringArray("_optionSprites", "audioPlayer")]
+[node name="VS_Menu" type="Node2D" parent="." unique_id=226067844 node_paths=PackedStringArray("_optionSprites", "audioPlayer")]
 visible = false
 position = Vector2(567, 376)
 scale = Vector2(0.5, 0.5)
@@ -63,24 +63,24 @@ cancelSound = ExtResource("5_snb4h")
 cursorSound = ExtResource("6_77r4q")
 audioPlayer = NodePath("../AudioStreamPlayer")
 
-[node name="P_VS_P" type="Sprite2D" parent="VS_Menu"]
+[node name="P_VS_P" type="Sprite2D" parent="VS_Menu" unique_id=683410117]
 texture = ExtResource("11_fy0g3")
 
-[node name="P_VS_CPU" type="Sprite2D" parent="VS_Menu"]
+[node name="P_VS_CPU" type="Sprite2D" parent="VS_Menu" unique_id=1704925175]
 position = Vector2(0, 144)
 texture = ExtResource("12_otm56")
 
-[node name="CPU_VS_CPU" type="Sprite2D" parent="VS_Menu"]
+[node name="CPU_VS_CPU" type="Sprite2D" parent="VS_Menu" unique_id=475371675]
 position = Vector2(0, 288)
 texture = ExtResource("13_bx8op")
 
-[node name="BACK" type="Sprite2D" parent="VS_Menu"]
+[node name="BACK" type="Sprite2D" parent="VS_Menu" unique_id=1037826646]
 position = Vector2(0, 432)
 texture = ExtResource("14_ta0ax")
 
-[node name="Logo" type="Sprite2D" parent="."]
+[node name="Logo" type="Sprite2D" parent="." unique_id=1545542707]
 position = Vector2(567, 160)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("6_undsi")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=165600022]

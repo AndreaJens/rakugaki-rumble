@@ -5,7 +5,7 @@ const SoundManager = preload("res://addons/godot-rollback-netcode/SoundManager.g
 const NetworkAdaptor = preload("res://addons/godot-rollback-netcode/NetworkAdaptor.gd")
 const MessageSerializer = preload("res://addons/godot-rollback-netcode/MessageSerializer.gd")
 const HashSerializer = preload("res://addons/godot-rollback-netcode/HashSerializer.gd")
-const Logger = preload("res://addons/godot-rollback-netcode/Logger.gd")
+const RakuLogger = preload("res://addons/godot-rollback-netcode/RakuLogger.gd")
 const DebugStateComparer = preload("res://addons/godot-rollback-netcode/DebugStateComparer.gd")
 
 class Peer extends RefCounted:
@@ -249,7 +249,7 @@ var _host_starting := false
 var _ping_timer: Timer
 var _spawn_manager
 var _sound_manager
-var _logger
+var _RakuLogger
 var _input_buffer_start_tick: int
 var _state_buffer_start_tick: int
 var _state_hashes_start_tick: int
@@ -509,18 +509,18 @@ func start_logging(log_file_path: String, match_info: Dictionary = {}) -> void:
 	if _mechanized:
 		return
 
-	if not _logger:
-		_logger = Logger.new(self)
+	if not _RakuLogger:
+		_RakuLogger = RakuLogger.new(self)
 	else:
-		_logger.stop()
+		_RakuLogger.stop()
 
-	if _logger.start(log_file_path, _network_adaptor.get_unique_id(), match_info) != OK:
+	if _RakuLogger.start(log_file_path, _network_adaptor.get_unique_id(), match_info) != OK:
 		stop_logging()
 
 func stop_logging() -> void:
-	if _logger:
-		_logger.stop()
-		_logger = null
+	if _RakuLogger:
+		_RakuLogger.stop()
+		_RakuLogger = null
 
 func start() -> void:
 	assert(_network_adaptor.is_network_host() or _mechanized, "start() should only be called on the host")
@@ -609,8 +609,8 @@ func _handle_fatal_error(msg: String):
 	sync_error.emit(msg)
 	push_error("NETWORK SYNC LOST: " + msg)
 	stop()
-	if _logger:
-		_logger.log_fatal_error(msg)
+	if _RakuLogger:
+		_RakuLogger.log_fatal_error(msg)
 	return null
 
 func _call_get_local_input() -> Dictionary:
@@ -713,8 +713,8 @@ func _update_input_complete_tick() -> void:
 		if debug_rollback_ticks > 0 and _input_complete_tick + 1 > _current_tick - debug_rollback_ticks:
 			break
 
-		if _logger:
-			_logger.write_input(input_frame.tick, input_frame.players)
+		if _RakuLogger:
+			_RakuLogger.write_input(input_frame.tick, input_frame.players)
 
 		_input_complete_tick += 1
 
@@ -740,8 +740,8 @@ func _update_state_hashes() -> void:
 		var state_hash = _calculate_data_hash(state_frame.data)
 		state_hashes.append(StateHashFrame.new(_last_state_hashed_tick, state_hash))
 
-		if _logger:
-			_logger.write_state(_last_state_hashed_tick, state_frame.data)
+		if _RakuLogger:
+			_RakuLogger.write_state(_last_state_hashed_tick, state_frame.data)
 
 func _predict_missing_input(input_frame: InputBufferFrame, previous_frame: InputBufferFrame) -> InputBufferFrame:
 	if not input_frame.is_complete(_player_peers):
@@ -837,22 +837,22 @@ func _cleanup_buffers() -> bool:
 		if input_frame == null:
 			var message = "Attempting to retire state frame %s, but input frame %s is missing" % [state_frame_to_retire.tick, state_frame_to_retire.tick + 1]
 			push_warning(message)
-			if _logger:
-				_logger.data['buffer_underrun_message'] = message
+			if _RakuLogger:
+				_RakuLogger.data['buffer_underrun_message'] = message
 			return false
 		if not input_frame.is_complete(_player_peers):
 			var missing: Array = input_frame.get_missing_peers(_player_peers)
 			var message = "Attempting to retire state frame %s, but input frame %s is still missing input (missing peer(s): %s)" % [state_frame_to_retire.tick, input_frame.tick, missing]
 			push_warning(message)
-			if _logger:
-				_logger.data['buffer_underrun_message'] = message
+			if _RakuLogger:
+				_RakuLogger.data['buffer_underrun_message'] = message
 			return false
 
 		if state_frame_to_retire.tick > _last_state_hashed_tick:
 			var message = "Unable to retire state frame %s, because we haven't hashed it yet" % state_frame_to_retire.tick
 			push_warning(message)
-			if _logger:
-				_logger.data['buffer_underrun_message'] = message
+			if _RakuLogger:
+				_RakuLogger.data['buffer_underrun_message'] = message
 			return false
 
 		state_buffer.pop_front()
@@ -874,8 +874,8 @@ func _cleanup_buffers() -> bool:
 			var missing: Array = state_hash_to_retire.get_missing_peers(_player_peers)
 			var message = "Attempting to retire state hash frame %s, but we're still missing hashes (missing peer(s): %s)" % [state_hash_to_retire.tick, missing]
 			push_warning(message)
-			if _logger:
-				_logger.data['buffer_underrun_message'] = message
+			if _RakuLogger:
+				_RakuLogger.data['buffer_underrun_message'] = message
 			return false
 
 		if state_hash_to_retire.mismatch:
@@ -995,8 +995,8 @@ func _record_advantage(force_calculate_advantage: bool = false) -> void:
 		# Calculate the advantage the peer has over us.
 		peer.record_advantage(ticks_to_calculate_advantage if not force_calculate_advantage else 0)
 
-		if _logger:
-			_logger.add_value("peer_%s" % peer.peer_id, {
+		if _RakuLogger:
+			_RakuLogger.add_value("peer_%s" % peer.peer_id, {
 				local_lag = peer.local_lag,
 				remote_lag = peer.remote_lag,
 				advantage = peer.local_lag - peer.remote_lag,
@@ -1038,8 +1038,8 @@ func _send_input_messages_to_peer(peer_id: int) -> void:
 	var state_hashes = _get_state_hashes_for_peer(peer)
 	var input_messages = _get_input_messages_from_send_queue_for_peer(peer)
 
-	if _logger:
-		_logger.data['messages_sent_to_peer_%s' % peer_id] = input_messages.size()
+	if _RakuLogger:
+		_RakuLogger.data['messages_sent_to_peer_%s' % peer_id] = input_messages.size()
 
 	for input in _get_input_messages_from_send_queue_for_peer(peer):
 		var msg = {
@@ -1056,10 +1056,10 @@ func _send_input_messages_to_peer(peer_id: int) -> void:
 			if bytes.size() > debug_message_bytes:
 				push_error("Sending message w/ size %s bytes" % bytes.size())
 
-		if _logger:
-			_logger.add_value("messages_sent_to_peer_%s_size" % peer_id, bytes.size())
-			_logger.increment_value("messages_sent_to_peer_%s_total_size" % peer_id, bytes.size())
-			_logger.merge_array_value("input_ticks_sent_to_peer_%s" % peer_id, input.keys())
+		if _RakuLogger:
+			_RakuLogger.add_value("messages_sent_to_peer_%s_size" % peer_id, bytes.size())
+			_RakuLogger.increment_value("messages_sent_to_peer_%s_total_size" % peer_id, bytes.size())
+			_RakuLogger.merge_array_value("input_ticks_sent_to_peer_%s" % peer_id, input.keys())
 
 		#var ticks = msg[InputMessageKey.INPUT].keys()
 		#print ("[%s] Sending ticks %s - %s" % [_current_tick, min(ticks[0], ticks[-1]), max(ticks[0], ticks[-1])])
@@ -1094,10 +1094,10 @@ func _physics_process(_delta: float) -> void:
 	if not _started:
 		return
 
-	if _logger:
-		_logger.begin_tick(_current_tick + 1)
-		_logger.data['input_complete_tick'] = _input_complete_tick
-		_logger.data['state_complete_tick'] = _state_complete_tick
+	if _RakuLogger:
+		_RakuLogger.begin_tick(_current_tick + 1)
+		_RakuLogger.data['input_complete_tick'] = _input_complete_tick
+		_RakuLogger.data['state_complete_tick'] = _state_complete_tick
 
 	var start_time := Time.get_ticks_usec()
 
@@ -1105,9 +1105,9 @@ func _physics_process(_delta: float) -> void:
 	# Store an initial state before any ticks.
 	if _current_tick == 0:
 		_save_current_state()
-		if _logger:
+		if _RakuLogger:
 			_calculate_data_hash(state_buffer[0].data)
-			_logger.write_state(0, state_buffer[0].data)
+			_RakuLogger.write_state(0, state_buffer[0].data)
 
 	#####
 	# STEP 1: PERFORM ANY ROLLBACKS, IF NECESSARY.
@@ -1129,9 +1129,9 @@ func _physics_process(_delta: float) -> void:
 			_call_load_state(state_buffer[-1].data)
 
 	if _rollback_ticks > 0:
-		if _logger:
-			_logger.data['rollback_ticks'] = _rollback_ticks
-			_logger.start_timing('rollback')
+		if _RakuLogger:
+			_RakuLogger.data['rollback_ticks'] = _rollback_ticks
+			_RakuLogger.start_timing('rollback')
 
 		var original_tick = _current_tick
 
@@ -1173,8 +1173,8 @@ func _physics_process(_delta: float) -> void:
 
 		_in_rollback = false
 
-		if _logger:
-			_logger.stop_timing('rollback')
+		if _RakuLogger:
+			_RakuLogger.stop_timing('rollback')
 
 	#####
 	# STEP 2: SKIP TICKS, IF NECESSARY.
@@ -1197,8 +1197,8 @@ func _physics_process(_delta: float) -> void:
 				# Even when we're skipping ticks, still send input.
 				if not _spectating:
 					_send_input_messages_to_all_peers()
-				if _logger:
-					_logger.skip_tick(Logger.SkipReason.INPUT_BUFFER_UNDERRUN, start_time)
+				if _RakuLogger:
+					_RakuLogger.skip_tick(RakuLogger.SkipReason.INPUT_BUFFER_UNDERRUN, start_time)
 				return
 
 			# Check if our max lag is still greater than the min lag to regain sync.
@@ -1207,8 +1207,8 @@ func _physics_process(_delta: float) -> void:
 				# Even when we're skipping ticks, still send input.
 				if not _spectating:
 					_send_input_messages_to_all_peers()
-				if _logger:
-					_logger.skip_tick(Logger.SkipReason.WAITING_TO_REGAIN_SYNC, start_time)
+				if _RakuLogger:
+					_RakuLogger.skip_tick(RakuLogger.SkipReason.WAITING_TO_REGAIN_SYNC, start_time)
 				return
 
 			# If we've reach this point, that means we've regained sync!
@@ -1229,8 +1229,8 @@ func _physics_process(_delta: float) -> void:
 			# Even when we're skipping ticks, still send input.
 			if not _spectating:
 				_send_input_messages_to_all_peers()
-			if _logger:
-				_logger.skip_tick(Logger.SkipReason.INPUT_BUFFER_UNDERRUN, start_time)
+			if _RakuLogger:
+				_RakuLogger.skip_tick(RakuLogger.SkipReason.INPUT_BUFFER_UNDERRUN, start_time)
 			return
 
 		if _skip_ticks > 0:
@@ -1242,14 +1242,14 @@ func _physics_process(_delta: float) -> void:
 				# Even when we're skipping ticks, still send input.
 				if not _spectating:
 					_send_input_messages_to_all_peers()
-				if _logger:
-					_logger.skip_tick(Logger.SkipReason.ADVANTAGE_ADJUSTMENT, start_time)
+				if _RakuLogger:
+					_RakuLogger.skip_tick(RakuLogger.SkipReason.ADVANTAGE_ADJUSTMENT, start_time)
 				return
 
 		if _calculate_skip_ticks():
 			# This means we need to skip some ticks, so may as well start now!
-			if _logger:
-				_logger.skip_tick(Logger.SkipReason.ADVANTAGE_ADJUSTMENT, start_time)
+			if _RakuLogger:
+				_RakuLogger.skip_tick(RakuLogger.SkipReason.ADVANTAGE_ADJUSTMENT, start_time)
 			return
 	else:
 		_cleanup_buffers()
@@ -1271,8 +1271,8 @@ func _physics_process(_delta: float) -> void:
 		if _spectating:
 			_send_spectating_messages_to_player_peers()
 		else:
-			if _logger:
-				_logger.data['input_tick'] = _input_tick
+			if _RakuLogger:
+				_RakuLogger.data['input_tick'] = _input_tick
 
 			var local_input = _call_get_local_input()
 			_calculate_data_hash(local_input)
@@ -1294,14 +1294,14 @@ func _physics_process(_delta: float) -> void:
 				_send_input_messages_to_all_peers()
 
 	if _current_tick > 0:
-		if _logger:
-			_logger.start_timing("current_tick")
+		if _RakuLogger:
+			_RakuLogger.start_timing("current_tick")
 
 		if not _do_tick():
 			return
 
-		if _logger:
-			_logger.stop_timing("current_tick")
+		if _RakuLogger:
+			_RakuLogger.stop_timing("current_tick")
 
 		if interpolation:
 			# Capture the state data to interpolate between.
@@ -1324,8 +1324,8 @@ func _physics_process(_delta: float) -> void:
 	if debug_physics_process_msecs > 0 and total_time_msecs > debug_physics_process_msecs:
 		push_error("[%s] SyncManager._physics_process() took %.02fms" % [_current_tick, total_time_msecs])
 
-	if _logger:
-		_logger.end_tick(start_time)
+	if _RakuLogger:
+		_RakuLogger.end_tick(start_time)
 
 func _process(delta: float) -> void:
 	if not _started:
@@ -1338,8 +1338,8 @@ func _process(delta: float) -> void:
 	# we need to run these always. If we haven't managed to run this for more
 	# one tick, we make sure to sneak it in just in case.
 	if not interpolation or not _ran_physics_process or _ticks_since_last_interpolation_frame > 1:
-		if _logger:
-			_logger.begin_interpolation_frame(_current_tick)
+		if _RakuLogger:
+			_RakuLogger.begin_interpolation_frame(_current_tick)
 
 		_time_since_last_tick += delta
 
@@ -1364,8 +1364,8 @@ func _process(delta: float) -> void:
 		# Do this last to catch any data that came in late.
 		_network_adaptor.poll()
 
-		if _logger:
-			_logger.end_interpolation_frame(start_time)
+		if _RakuLogger:
+			_RakuLogger.end_interpolation_frame(start_time)
 
 		# Clear counter, because we just did an interpolation frame.
 		_ticks_since_last_interpolation_frame = 0
@@ -1448,8 +1448,8 @@ func _on_received_input_tick(peer_id: int, serialized_msg: PackedByteArray) -> v
 		# totally bunk (ie. if it's from a previous match).
 		return
 
-	if _logger:
-		_logger.begin_interframe()
+	if _RakuLogger:
+		_RakuLogger.begin_interframe()
 
 	# Only process if it contains ticks we haven't received yet.
 	if last_remote_tick > peer.last_remote_input_tick_received:
@@ -1476,8 +1476,8 @@ func _on_received_input_tick(peer_id: int, serialized_msg: PackedByteArray) -> v
 				continue
 
 			#print ("Received remote tick %s from %s" % [remote_tick, peer_id])
-			if _logger:
-				_logger.add_value('remote_ticks_received_from_%s' % peer_id, remote_tick)
+			if _RakuLogger:
+				_RakuLogger.add_value('remote_ticks_received_from_%s' % peer_id, remote_tick)
 
 			# If we received a tick in the past and we aren't already setup to
 			# rollback earlier than that...

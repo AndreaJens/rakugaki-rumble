@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="CharacterMove" load_steps=8 format=3 uid="uid://cpb05dbpistpj"]
+[gd_resource type="Resource" script_class="CharacterMove" format=3 uid="uid://cpb05dbpistpj"]
 
+[ext_resource type="Script" uid="uid://icbgusas487e" path="res://scripts/cancelRoute.gd" id="1_0jnb1"]
 [ext_resource type="Resource" uid="uid://baswyhkygam8p" path="res://media/characters/chara_naomi/moves/cancels/to_jknee_hit.tres" id="1_1yf66"]
 [ext_resource type="Resource" uid="uid://b3dvs8txb8pji" path="res://media/characters/all_chara_common/moves/cancels/zero_install_hit.tres" id="1_ecqp5"]
 [ext_resource type="Resource" uid="uid://k85f7ldgjhu7" path="res://media/characters/all_chara_common/moves/cancels/infinity_install_hit.tres" id="2_jkvle"]
-[ext_resource type="Script" path="res://scripts/move.gd" id="3_pavfy"]
-[ext_resource type="Script" path="res://scripts/soundAtFrame.gd" id="5_8xavl"]
+[ext_resource type="Script" uid="uid://d1m1a6oxxr32u" path="res://scripts/move.gd" id="3_pavfy"]
+[ext_resource type="Script" uid="uid://cqnlfrsyrn4wo" path="res://scripts/soundAtFrame.gd" id="5_8xavl"]
 [ext_resource type="AudioStream" uid="uid://hehwb28m268" path="res://media/sounds/swing1.wav" id="6_d5djy"]
 
 [sub_resource type="Resource" id="Resource_0o8f1"]
@@ -16,37 +17,12 @@ soundIdString = "jumpKick"
 
 [resource]
 script = ExtResource("3_pavfy")
-characterState = 0
 internalName = "attackJumpKickLong"
-displayName = ""
 animationName = "attack_jumpKick_longer"
 startingFrame = 18
 endingFrame = 48
-isHitStunState = false
-loop = false
-canTurnMidMove = false
 logicalVelocityPerFrame = Vector2i(30000, -20000)
 logicalAccelerationPerFrame = Vector2i(-500, 2000)
-keepMomentumPercent = 0
-spawnProjectileAtFrame = {}
-canGainMeter = true
-meterCost = 0
-canMeterBreak = false
-forcedMeterBreak = false
-canBeUsedBeforeRoundBegins = false
-canBeUsedAfterRoundEnds = false
-requiresInfinityInstall = false
-requiresZeroInstall = false
-requiresAnyInstall = false
-forbiddenButtons = Array[int]([])
 bufferStartLeniency = 5
-bufferLengthLeniency = 10
-useRawBuffer = false
-input = Array[int]([])
-inputVariant1 = Array[int]([])
-inputVariant2 = Array[int]([])
-inputVariant3 = Array[int]([])
-cancelRoutes = Array[Resource("res://scripts/cancelRoute.gd")]([ExtResource("1_1yf66"), ExtResource("1_ecqp5"), ExtResource("2_jkvle")])
-guardFrames = Vector2i(-1, -1)
+cancelRoutes = Array[ExtResource("1_0jnb1")]([ExtResource("1_1yf66"), ExtResource("1_ecqp5"), ExtResource("2_jkvle")])
 soundsAtFrame = Array[ExtResource("5_8xavl")]([SubResource("Resource_0o8f1")])
-timestopFrames = 0

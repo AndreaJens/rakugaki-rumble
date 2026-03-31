@@ -1,42 +1,23 @@
-[gd_resource type="Resource" script_class="CharacterMove" load_steps=4 format=3 uid="uid://cxhs31va118u0"]
+[gd_resource type="Resource" script_class="CharacterMove" format=3 uid="uid://cxhs31va118u0"]
 
+[ext_resource type="Script" uid="uid://icbgusas487e" path="res://scripts/cancelRoute.gd" id="1_1hdgm"]
 [ext_resource type="Resource" uid="uid://b2oxxj8ohxgew" path="res://media/characters/all_chara_common/moves/cancels/to_kd.tres" id="1_hugu3"]
-[ext_resource type="Script" path="res://scripts/move.gd" id="2_0styk"]
+[ext_resource type="Script" uid="uid://d1m1a6oxxr32u" path="res://scripts/move.gd" id="2_0styk"]
 [ext_resource type="Resource" uid="uid://dvc5l05lmwwm8" path="res://media/sounds/install_sound.tres" id="3_n5j8t"]
+[ext_resource type="Script" uid="uid://cqnlfrsyrn4wo" path="res://scripts/soundAtFrame.gd" id="4_i0gjy"]
 
 [resource]
 script = ExtResource("2_0styk")
 characterState = 1
 internalName = "airBurst"
-displayName = ""
 animationName = "airBurst"
-startingFrame = 0
 endingFrame = 25
-isHitStunState = false
-loop = false
-canTurnMidMove = false
 logicalVelocityPerFrame = Vector2i(-5000, -5000)
 logicalAccelerationPerFrame = Vector2i(0, 500)
-keepMomentumPercent = 0
-spawnProjectileAtFrame = {}
-canGainMeter = true
 meterCost = 30000
 canMeterBreak = true
-forcedMeterBreak = false
-canBeUsedBeforeRoundBegins = false
-canBeUsedAfterRoundEnds = false
-requiresInfinityInstall = false
-requiresZeroInstall = false
-requiresAnyInstall = false
-forbiddenButtons = Array[int]([])
-bufferStartLeniency = 3
 bufferLengthLeniency = 5
-useRawBuffer = false
 input = Array[int]([32])
-inputVariant1 = Array[int]([])
-inputVariant2 = Array[int]([])
-inputVariant3 = Array[int]([])
-cancelRoutes = Array[Resource("res://scripts/cancelRoute.gd")]([ExtResource("1_hugu3")])
-guardFrames = Vector2i(-1, -1)
-soundsAtFrame = Array[Resource("res://scripts/soundAtFrame.gd")]([ExtResource("3_n5j8t")])
+cancelRoutes = Array[ExtResource("1_1hdgm")]([ExtResource("1_hugu3")])
+soundsAtFrame = Array[ExtResource("4_i0gjy")]([ExtResource("3_n5j8t")])
 timestopFrames = 15

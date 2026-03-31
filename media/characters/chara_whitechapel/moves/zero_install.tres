@@ -1,41 +1,19 @@
-[gd_resource type="Resource" script_class="CharacterMove" load_steps=3 format=3 uid="uid://ceuq2bgj6l7xf"]
+[gd_resource type="Resource" script_class="CharacterMove" format=3 uid="uid://ceuq2bgj6l7xf"]
 
-[ext_resource type="Script" path="res://scripts/move.gd" id="1_vaa2p"]
+[ext_resource type="Script" uid="uid://d1m1a6oxxr32u" path="res://scripts/move.gd" id="1_vaa2p"]
+[ext_resource type="Script" uid="uid://icbgusas487e" path="res://scripts/cancelRoute.gd" id="1_yp331"]
 [ext_resource type="Resource" uid="uid://dvc5l05lmwwm8" path="res://media/sounds/install_sound.tres" id="2_nhvrb"]
+[ext_resource type="Script" uid="uid://cqnlfrsyrn4wo" path="res://scripts/soundAtFrame.gd" id="3_3oq56"]
 
 [resource]
 script = ExtResource("1_vaa2p")
-characterState = 0
 internalName = "zero_install"
-displayName = ""
 animationName = "zero_install"
-startingFrame = 0
 endingFrame = 18
-isHitStunState = false
-loop = false
-canTurnMidMove = false
 logicalVelocityPerFrame = Vector2i(0, 9000)
 logicalAccelerationPerFrame = Vector2i(0, 900)
-keepMomentumPercent = 0
-spawnProjectileAtFrame = {}
-canGainMeter = true
 meterCost = 30000
-canMeterBreak = false
-forcedMeterBreak = false
-canBeUsedBeforeRoundBegins = false
-canBeUsedAfterRoundEnds = false
-requiresInfinityInstall = false
-requiresZeroInstall = false
-requiresAnyInstall = false
-forbiddenButtons = Array[int]([])
-bufferStartLeniency = 3
 bufferLengthLeniency = 3
-useRawBuffer = false
 input = Array[int]([1, 32])
-inputVariant1 = Array[int]([])
-inputVariant2 = Array[int]([])
-inputVariant3 = Array[int]([])
-cancelRoutes = Array[Resource("res://scripts/cancelRoute.gd")]([])
-guardFrames = Vector2i(-1, -1)
-soundsAtFrame = Array[Resource("res://scripts/soundAtFrame.gd")]([ExtResource("2_nhvrb")])
+soundsAtFrame = Array[ExtResource("3_3oq56")]([ExtResource("2_nhvrb")])
 timestopFrames = 18

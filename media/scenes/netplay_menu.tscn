@@ -1,14 +1,14 @@
-[gd_scene load_steps=13 format=3 uid="uid://77im48dr5l1j"]
+[gd_scene format=3 uid="uid://77im48dr5l1j"]
 
-[ext_resource type="Script" path="res://scripts/netplay_menu.gd" id="1_6hgq2"]
+[ext_resource type="Script" uid="uid://bktw6rtsj1fhi" path="res://scripts/netplay_menu.gd" id="1_6hgq2"]
 [ext_resource type="Texture2D" uid="uid://22d6uosuodhe" path="res://media/stages/stage_grid/backgroundFull.jpg" id="1_53js3"]
 [ext_resource type="PackedScene" uid="uid://c07vx7o11k05c" path="res://media/scenes/scene_game.tscn" id="2_vvbpg"]
 [ext_resource type="Texture2D" uid="uid://cdri01htadvuu" path="res://media/characters/chara_naomi/sprites/name.png" id="4_3bi1f"]
 [ext_resource type="Texture2D" uid="uid://ljub10t2iwni" path="res://media/characters/chara_rhozetta/sprites/name.png" id="5_ssgc0"]
 [ext_resource type="Texture2D" uid="uid://cxqx2oj7ip8u7" path="res://media/characters/chara_gridd/sprites/name.png" id="6_d81gj"]
-[ext_resource type="Script" path="res://scripts/CharaSelectButton.gd" id="6_qbc81"]
-[ext_resource type="Script" path="res://scripts/NetplayDeviceSelect.gd" id="7_dgxni"]
-[ext_resource type="Script" path="res://scripts/NetplayInputDelaySelect.gd" id="9_rbr61"]
+[ext_resource type="Script" uid="uid://bvnv1j7tuy2gn" path="res://scripts/CharaSelectButton.gd" id="6_qbc81"]
+[ext_resource type="Script" uid="uid://i6b6fr36ed5y" path="res://scripts/NetplayDeviceSelect.gd" id="7_dgxni"]
+[ext_resource type="Script" uid="uid://b5xpkidpeje3d" path="res://scripts/NetplayInputDelaySelect.gd" id="9_rbr61"]
 [ext_resource type="Texture2D" uid="uid://c8k5hy3ln56n0" path="res://media/characters/chara_whitechapel/sprites/name.png" id="9_re6fm"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_l7ho3"]
@@ -19,7 +19,7 @@ font_color = Color(0.0941176, 0.0941176, 0.0941176, 1)
 font_size = 24
 font_color = Color(0, 0, 0, 1)
 
-[node name="NetPlayMenu" type="Node2D" node_paths=PackedStringArray("systemMessageLabel", "syncingMessageLabel", "ipAddressField", "portField", "playerNameField", "connectionUILayer", "characterNameSprite", "sceneParentNode", "charaSelectMenu")]
+[node name="NetPlayMenu" type="Node2D" unique_id=933400847 node_paths=PackedStringArray("systemMessageLabel", "syncingMessageLabel", "ipAddressField", "portField", "playerNameField", "connectionUILayer", "characterNameSprite", "sceneParentNode", "charaSelectMenu")]
 script = ExtResource("1_6hgq2")
 systemMessageLabel = NodePath("SystemMessageLayer/StatusMessageLabel")
 syncingMessageLabel = NodePath("SystemMessageLayer/ResyncMessageLabel")
@@ -32,53 +32,53 @@ sceneParentNode = NodePath("SceneParent")
 charaSelectMenu = NodePath("ConnectionUI/CharaSelectButton")
 sceneToInstantiate = ExtResource("2_vvbpg")
 
-[node name="Stage" type="Node2D" parent="."]
+[node name="Stage" type="Node2D" parent="." unique_id=1709714887]
 
-[node name="StageSprite" type="Sprite2D" parent="Stage"]
+[node name="StageSprite" type="Sprite2D" parent="Stage" unique_id=796426885]
 position = Vector2(567, 318)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("1_53js3")
 
-[node name="SceneParent" type="Node2D" parent="."]
+[node name="SceneParent" type="Node2D" parent="." unique_id=404703656]
 
-[node name="ConnectionUI" type="CanvasLayer" parent="."]
+[node name="ConnectionUI" type="CanvasLayer" parent="." unique_id=1904113384]
 
-[node name="IpAddressField" type="LineEdit" parent="ConnectionUI"]
+[node name="IpAddressField" type="LineEdit" parent="ConnectionUI" unique_id=1411773706]
 offset_left = 54.0
 offset_top = 83.0
 offset_right = 407.0
 offset_bottom = 116.0
 placeholder_text = "ip address goes here"
 
-[node name="PortField" type="LineEdit" parent="ConnectionUI"]
+[node name="PortField" type="LineEdit" parent="ConnectionUI" unique_id=1940902585]
 offset_left = 420.0
 offset_top = 83.0
 offset_right = 494.0
 offset_bottom = 116.0
 placeholder_text = "port"
 
-[node name="PlayerNameField" type="LineEdit" parent="ConnectionUI"]
+[node name="PlayerNameField" type="LineEdit" parent="ConnectionUI" unique_id=1605987975]
 offset_left = 55.0
 offset_top = 37.0
 offset_right = 410.0
 offset_bottom = 69.0
 placeholder_text = "player name goes here"
 
-[node name="HostButton" type="Button" parent="ConnectionUI"]
+[node name="HostButton" type="Button" parent="ConnectionUI" unique_id=1386060409]
 offset_left = 53.0
 offset_top = 167.0
 offset_right = 224.0
 offset_bottom = 243.0
 text = "HOST GAME"
 
-[node name="BackToMenuButton" type="Button" parent="ConnectionUI"]
+[node name="BackToMenuButton" type="Button" parent="ConnectionUI" unique_id=1894134268]
 offset_left = 53.0
 offset_top = 512.0
 offset_right = 224.0
 offset_bottom = 588.0
 text = "BACK TO MENU"
 
-[node name="ClientButton" type="Button" parent="ConnectionUI"]
+[node name="ClientButton" type="Button" parent="ConnectionUI" unique_id=1525742401]
 offset_left = 232.0
 offset_top = 167.0
 offset_right = 403.0
@@ -86,7 +86,7 @@ offset_bottom = 243.0
 text = "CONNECT TO GAME
 "
 
-[node name="CharaSelectButton" type="MenuButton" parent="ConnectionUI"]
+[node name="CharaSelectButton" type="MenuButton" parent="ConnectionUI" unique_id=2038889651]
 offset_left = 551.0
 offset_top = 177.0
 offset_right = 798.0
@@ -105,12 +105,12 @@ popup/item_3/id = 3
 script = ExtResource("6_qbc81")
 character_name_textures = Array[Texture2D]([ExtResource("4_3bi1f"), ExtResource("5_ssgc0"), ExtResource("6_d81gj"), ExtResource("9_re6fm")])
 
-[node name="CharacterName" type="Sprite2D" parent="ConnectionUI/CharaSelectButton"]
+[node name="CharacterName" type="Sprite2D" parent="ConnectionUI/CharaSelectButton" unique_id=856089530]
 position = Vector2(408, 44)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("4_3bi1f")
 
-[node name="DeviceSelect" type="MenuButton" parent="ConnectionUI"]
+[node name="DeviceSelect" type="MenuButton" parent="ConnectionUI" unique_id=1204115318]
 offset_left = 551.0
 offset_top = 36.0
 offset_right = 798.0
@@ -134,7 +134,7 @@ popup/item_6/text = "Auto Button Mash (debug)"
 popup/item_6/id = 421
 script = ExtResource("7_dgxni")
 
-[node name="Label" type="Label" parent="ConnectionUI/DeviceSelect"]
+[node name="Label" type="Label" parent="ConnectionUI/DeviceSelect" unique_id=1136059375]
 layout_mode = 0
 offset_left = 316.0
 offset_top = -2.0
@@ -144,7 +144,7 @@ text = "None (KB)"
 label_settings = SubResource("LabelSettings_l7ho3")
 autowrap_mode = 2
 
-[node name="InputDelaySelect" type="MenuButton" parent="ConnectionUI"]
+[node name="InputDelaySelect" type="MenuButton" parent="ConnectionUI" unique_id=1794388985]
 offset_left = 551.0
 offset_top = 106.0
 offset_right = 798.0
@@ -164,7 +164,7 @@ popup/item_4/text = "4"
 popup/item_4/id = 4
 script = ExtResource("9_rbr61")
 
-[node name="Label" type="Label" parent="ConnectionUI/InputDelaySelect"]
+[node name="Label" type="Label" parent="ConnectionUI/InputDelaySelect" unique_id=1613225664]
 layout_mode = 0
 offset_left = 316.0
 offset_top = -2.0
@@ -174,14 +174,14 @@ text = "2 (default)"
 label_settings = SubResource("LabelSettings_l7ho3")
 autowrap_mode = 2
 
-[node name="LoggingButton" type="CheckButton" parent="ConnectionUI"]
+[node name="LoggingButton" type="CheckButton" parent="ConnectionUI" unique_id=931669623]
 offset_left = 44.0
 offset_top = 273.0
 offset_right = 88.0
 offset_bottom = 297.0
 scale = Vector2(2, 2)
 
-[node name="Label" type="Label" parent="ConnectionUI/LoggingButton"]
+[node name="Label" type="Label" parent="ConnectionUI/LoggingButton" unique_id=1695808432]
 layout_mode = 0
 offset_left = 40.5
 offset_top = 3.0
@@ -192,7 +192,7 @@ text = "Logs disabled"
 label_settings = SubResource("LabelSettings_l7ho3")
 autowrap_mode = 2
 
-[node name="ScoreButton" type="CheckButton" parent="ConnectionUI"]
+[node name="ScoreButton" type="CheckButton" parent="ConnectionUI" unique_id=1039153388]
 offset_left = 44.0
 offset_top = 308.0
 offset_right = 88.0
@@ -200,7 +200,7 @@ offset_bottom = 332.0
 scale = Vector2(2, 2)
 button_pressed = true
 
-[node name="Label" type="Label" parent="ConnectionUI/ScoreButton"]
+[node name="Label" type="Label" parent="ConnectionUI/ScoreButton" unique_id=2144422167]
 layout_mode = 0
 offset_left = 41.0
 offset_top = 3.0
@@ -211,9 +211,9 @@ text = "VS score displayed"
 label_settings = SubResource("LabelSettings_l7ho3")
 autowrap_mode = 2
 
-[node name="SystemMessageLayer" type="CanvasLayer" parent="."]
+[node name="SystemMessageLayer" type="CanvasLayer" parent="." unique_id=507115432]
 
-[node name="StatusMessageLabel" type="Label" parent="SystemMessageLayer"]
+[node name="StatusMessageLabel" type="Label" parent="SystemMessageLayer" unique_id=272683511]
 visible = false
 anchors_preset = 5
 anchor_left = 0.5
@@ -228,7 +228,7 @@ label_settings = SubResource("LabelSettings_2bnrh")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ResyncMessageLabel" type="Label" parent="SystemMessageLayer"]
+[node name="ResyncMessageLabel" type="Label" parent="SystemMessageLayer" unique_id=2128171562]
 visible = false
 anchors_preset = 7
 anchor_left = 0.5

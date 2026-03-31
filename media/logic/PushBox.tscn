@@ -1,12 +1,12 @@
-[gd_scene load_steps=3 format=3 uid="uid://c5k34hfd8kc10"]
+[gd_scene format=3 uid="uid://c5k34hfd8kc10"]
 
-[ext_resource type="Script" path="res://scripts/collBox.gd" id="1_i0x1u"]
+[ext_resource type="Script" uid="uid://bjkbct8t1g6us" path="res://scripts/collBox.gd" id="1_i0x1u"]
 [ext_resource type="Texture2D" uid="uid://htqeaqrxwl7u" path="res://media/logic/pushboxTex.png" id="2_vmkwp"]
 
-[node name="PushBox" type="Node2D"]
+[node name="PushBox" type="Node2D" unique_id=321797481]
 script = ExtResource("1_i0x1u")
 
-[node name="Box" type="Sprite2D" parent="."]
+[node name="Box" type="Sprite2D" parent="." unique_id=895331359]
 z_index = 100
 texture_repeat = 2
 texture = ExtResource("2_vmkwp")

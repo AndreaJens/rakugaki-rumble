@@ -1,16 +1,10 @@
-[gd_resource type="Resource" script_class="MoveCancelRoute" load_steps=2 format=3 uid="uid://b4bmmbwqqnikk"]
+[gd_resource type="Resource" script_class="MoveCancelRoute" format=3 uid="uid://b4bmmbwqqnikk"]
 
-[ext_resource type="Script" path="res://scripts/cancelRoute.gd" id="1_xlrvp"]
+[ext_resource type="Script" uid="uid://icbgusas487e" path="res://scripts/cancelRoute.gd" id="1_xlrvp"]
 
 [resource]
 script = ExtResource("1_xlrvp")
 targetMoveName = "attackJumpKickLong"
 startFrame = -1
 endFrame = -1
-onHit = true
-onBlock = true
-onWhiff = true
-automaticCancelOnLanding = false
-activeIfNothingPressed = false
-autoCancelWhenValid = false
 autoPerformAtMoveEnd = true

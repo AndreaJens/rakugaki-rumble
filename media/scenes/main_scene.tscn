@@ -1,14 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://h4xo8lh6rcuf"]
+[gd_scene format=3 uid="uid://h4xo8lh6rcuf"]
 
-[ext_resource type="Script" path="res://scripts/MasterScene.gd" id="1_bjvus"]
-[ext_resource type="Script" path="res://scripts/screenshot_assistant.gd" id="2_e0bfl"]
+[ext_resource type="Script" uid="uid://cg4o7j8r8rgog" path="res://scripts/MasterScene.gd" id="1_bjvus"]
+[ext_resource type="Script" uid="uid://0jkpvjokclpa" path="res://scripts/screenshot_assistant.gd" id="2_e0bfl"]
 [ext_resource type="PackedScene" uid="uid://dp367r3taipby" path="res://media/scenes/scene_mode_selection.tscn" id="2_uuqrh"]
 
-[node name="MainScene" type="Node"]
+[node name="MainScene" type="Node" unique_id=1135384635]
 script = ExtResource("1_bjvus")
 
-[node name="ScreenshotAssistant" type="Node" parent="."]
+[node name="ScreenshotAssistant" type="Node" parent="." unique_id=2079935689]
 script = ExtResource("2_e0bfl")
 imageFormat = 1
 
-[node name="StartupScene" parent="." instance=ExtResource("2_uuqrh")]
+[node name="StartupScene" parent="." unique_id=1800581167 instance=ExtResource("2_uuqrh")]

@@ -1,19 +1,19 @@
-[gd_scene load_steps=7 format=3 uid="uid://b085eskbejvl0"]
+[gd_scene format=3 uid="uid://b085eskbejvl0"]
 
-[ext_resource type="Script" path="res://scripts/projectile.gd" id="1_bvb1d"]
-[ext_resource type="Script" path="res://scripts/characterState.gd" id="2_wc0xp"]
-[ext_resource type="Script" path="res://addons/godot-rollback-netcode/NetworkAnimationPlayer.gd" id="3_lyrj3"]
+[ext_resource type="Script" uid="uid://ckjiktifrdvde" path="res://scripts/projectile.gd" id="1_bvb1d"]
+[ext_resource type="Script" uid="uid://cgsjh36fbqlip" path="res://scripts/characterState.gd" id="2_wc0xp"]
+[ext_resource type="Script" uid="uid://detyj767mj3hl" path="res://addons/godot-rollback-netcode/NetworkAnimationPlayer.gd" id="3_lyrj3"]
 [ext_resource type="PackedScene" uid="uid://cy2ewlewinwbv" path="res://media/logic/HitBox.tscn" id="4_xjogk"]
 [ext_resource type="PackedScene" uid="uid://cbaqvnlrwjidk" path="res://media/logic/HurtBox.tscn" id="5_8yjp8"]
 [ext_resource type="PackedScene" uid="uid://c5k34hfd8kc10" path="res://media/logic/PushBox.tscn" id="6_m5toj"]
 
-[node name="Projectile" type="Node2D"]
+[node name="Projectile" type="Node2D" unique_id=815426429]
 script = ExtResource("1_bvb1d")
 
-[node name="CharacterState" type="Node" parent="."]
+[node name="CharacterState" type="Node" parent="." unique_id=1058422120]
 script = ExtResource("2_wc0xp")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=685322520]
 z_index = 100
 texture_filter = 6
 scale = Vector2(0.6, 0.6)
@@ -22,27 +22,27 @@ hframes = 4
 vframes = 4
 frame = 13
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1120692967]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1693230169]
 deterministic = true
 speed_scale = 0.0
 script = ExtResource("3_lyrj3")
 auto_reset = false
 
-[node name="HitBoxes" type="Node2D" parent="."]
+[node name="HitBoxes" type="Node2D" parent="." unique_id=1644553618]
 
-[node name="HitBox" parent="HitBoxes" instance=ExtResource("4_xjogk")]
+[node name="HitBox" parent="HitBoxes" unique_id=1986878024 instance=ExtResource("4_xjogk")]
 moveReactionOnHitGround = "hurtG"
 damage = 12000
 boxSize = Rect2i(150000, -200000, 300000, 300000)
 
-[node name="HurtBoxes" type="Node2D" parent="."]
+[node name="HurtBoxes" type="Node2D" parent="." unique_id=169552634]
 
-[node name="HurtBox" parent="HurtBoxes" instance=ExtResource("5_8yjp8")]
+[node name="HurtBox" parent="HurtBoxes" unique_id=890497080 instance=ExtResource("5_8yjp8")]
 boxSize = Rect2i(-50000, -165000, 250000, 320000)
 
-[node name="PushBox" parent="." instance=ExtResource("6_m5toj")]
+[node name="PushBox" parent="." unique_id=1693592389 instance=ExtResource("6_m5toj")]
 boxSize = Rect2i(0, -120000, 200000, 250000)
 
-[node name="Projectiles" type="Node" parent="."]
+[node name="Projectiles" type="Node" parent="." unique_id=1117824151]

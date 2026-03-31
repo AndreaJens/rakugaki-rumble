@@ -1,45 +1,23 @@
-[gd_resource type="Resource" script_class="CharacterMove" load_steps=7 format=3 uid="uid://2suvdoa3w4jp"]
+[gd_resource type="Resource" script_class="CharacterMove" format=3 uid="uid://2suvdoa3w4jp"]
 
 [ext_resource type="Resource" uid="uid://dp4obuprrc87p" path="res://media/characters/chara_gridd/moves/cancels/to_airdash_install.tres" id="1_3aicy"]
+[ext_resource type="Script" uid="uid://icbgusas487e" path="res://scripts/cancelRoute.gd" id="1_eun6b"]
 [ext_resource type="Resource" uid="uid://bswlpsq1uru8a" path="res://media/characters/chara_gridd/moves/cancels/to_downspike.tres" id="2_ef2nx"]
 [ext_resource type="Resource" uid="uid://46j40jiw4qm" path="res://media/characters/chara_gridd/moves/cancels/to_airslash.tres" id="2_m1v1k"]
 [ext_resource type="Resource" uid="uid://dkvcd6s744tx2" path="res://media/characters/all_chara_common/moves/cancels/to_idle_landing.tres" id="3_c5aph"]
-[ext_resource type="Script" path="res://scripts/move.gd" id="4_e7st6"]
+[ext_resource type="Script" uid="uid://d1m1a6oxxr32u" path="res://scripts/move.gd" id="4_e7st6"]
 [ext_resource type="Resource" uid="uid://b4c5sa05grkvs" path="res://media/sounds/dash_sound.tres" id="6_7auix"]
+[ext_resource type="Script" uid="uid://cqnlfrsyrn4wo" path="res://scripts/soundAtFrame.gd" id="7_d6vt3"]
 
 [resource]
 script = ExtResource("4_e7st6")
-characterState = 0
 internalName = "jumpB"
-displayName = ""
 animationName = "jumpB"
-startingFrame = 0
 endingFrame = 20
-isHitStunState = false
-loop = false
-canTurnMidMove = false
 logicalVelocityPerFrame = Vector2i(-15000, -45000)
 logicalAccelerationPerFrame = Vector2i(0, 4100)
-keepMomentumPercent = 0
-spawnProjectileAtFrame = {}
-canGainMeter = true
-meterCost = 0
-canMeterBreak = false
-forcedMeterBreak = false
 canBeUsedBeforeRoundBegins = true
-canBeUsedAfterRoundEnds = false
-requiresInfinityInstall = false
-requiresZeroInstall = false
-requiresAnyInstall = false
-forbiddenButtons = Array[int]([])
-bufferStartLeniency = 3
-bufferLengthLeniency = 10
 useRawBuffer = true
 input = Array[int]([10])
-inputVariant1 = Array[int]([])
-inputVariant2 = Array[int]([])
-inputVariant3 = Array[int]([])
-cancelRoutes = Array[Resource("res://scripts/cancelRoute.gd")]([ExtResource("1_3aicy"), ExtResource("2_ef2nx"), ExtResource("2_m1v1k"), ExtResource("3_c5aph")])
-guardFrames = Vector2i(-1, -1)
-soundsAtFrame = Array[Resource("res://scripts/soundAtFrame.gd")]([ExtResource("6_7auix")])
-timestopFrames = 0
+cancelRoutes = Array[ExtResource("1_eun6b")]([ExtResource("1_3aicy"), ExtResource("2_ef2nx"), ExtResource("2_m1v1k"), ExtResource("3_c5aph")])
+soundsAtFrame = Array[ExtResource("7_d6vt3")]([ExtResource("6_7auix")])

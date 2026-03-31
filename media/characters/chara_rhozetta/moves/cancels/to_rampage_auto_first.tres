@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="MoveCancelRoute" load_steps=2 format=3 uid="uid://dwu61c2qyqr2i"]
+[gd_resource type="Resource" script_class="MoveCancelRoute" format=3 uid="uid://dwu61c2qyqr2i"]
 
-[ext_resource type="Script" path="res://scripts/cancelRoute.gd" id="1_gq3ds"]
+[ext_resource type="Script" uid="uid://icbgusas487e" path="res://scripts/cancelRoute.gd" id="1_gq3ds"]
 
 [resource]
 script = ExtResource("1_gq3ds")
@@ -10,7 +10,4 @@ endFrame = -1
 onHit = false
 onBlock = false
 onWhiff = false
-automaticCancelOnLanding = false
-activeIfNothingPressed = false
-autoCancelWhenValid = false
 autoPerformAtMoveEnd = true

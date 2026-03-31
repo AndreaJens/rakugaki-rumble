@@ -1,12 +1,12 @@
-[gd_scene load_steps=3 format=3 uid="uid://cbaqvnlrwjidk"]
+[gd_scene format=3 uid="uid://cbaqvnlrwjidk"]
 
-[ext_resource type="Script" path="res://scripts/hurtBox.gd" id="1_4waof"]
+[ext_resource type="Script" uid="uid://c7uq8qovy6krk" path="res://scripts/hurtBox.gd" id="1_4waof"]
 [ext_resource type="Texture2D" uid="uid://mt46ycli2shg" path="res://media/logic/hurtboxTex.png" id="2_3ownh"]
 
-[node name="HurtBox" type="Node2D"]
+[node name="HurtBox" type="Node2D" unique_id=319388960]
 script = ExtResource("1_4waof")
 
-[node name="Box" type="Sprite2D" parent="."]
+[node name="Box" type="Sprite2D" parent="." unique_id=1394080176]
 z_index = 100
 texture_repeat = 2
 texture = ExtResource("2_3ownh")

@@ -1,16 +1,9 @@
-[gd_resource type="Resource" script_class="MoveCancelRoute" load_steps=2 format=3 uid="uid://cjakaymwonhdb"]
+[gd_resource type="Resource" script_class="MoveCancelRoute" format=3 uid="uid://cjakaymwonhdb"]
 
-[ext_resource type="Script" path="res://scripts/cancelRoute.gd" id="1_8gclh"]
+[ext_resource type="Script" uid="uid://icbgusas487e" path="res://scripts/cancelRoute.gd" id="1_8gclh"]
 
 [resource]
 script = ExtResource("1_8gclh")
 targetMoveName = "headbash_back"
 startFrame = -1
 endFrame = -1
-onHit = true
-onBlock = true
-onWhiff = true
-automaticCancelOnLanding = false
-activeIfNothingPressed = false
-autoCancelWhenValid = false
-autoPerformAtMoveEnd = false

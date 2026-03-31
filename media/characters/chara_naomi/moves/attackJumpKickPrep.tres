@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="CharacterMove" load_steps=7 format=3 uid="uid://5hx445nxu3gx"]
+[gd_resource type="Resource" script_class="CharacterMove" format=3 uid="uid://5hx445nxu3gx"]
 
 [ext_resource type="Resource" uid="uid://bnj601as867sa" path="res://media/characters/all_chara_common/moves/cancels/to_backwards.tres" id="1_4fhik"]
+[ext_resource type="Script" uid="uid://icbgusas487e" path="res://scripts/cancelRoute.gd" id="1_f4wlw"]
 [ext_resource type="Resource" uid="uid://b4bmmbwqqnikk" path="res://media/characters/chara_naomi/moves/cancels/to_adv_kick_auto.tres" id="1_tudhk"]
-[ext_resource type="Script" path="res://scripts/move.gd" id="3_r8xcl"]
-[ext_resource type="Script" path="res://scripts/soundAtFrame.gd" id="4_wvnnu"]
+[ext_resource type="Script" uid="uid://d1m1a6oxxr32u" path="res://scripts/move.gd" id="3_r8xcl"]
+[ext_resource type="Script" uid="uid://cqnlfrsyrn4wo" path="res://scripts/soundAtFrame.gd" id="4_wvnnu"]
 [ext_resource type="AudioStream" uid="uid://qwkdhsbmpc0x" path="res://media/sounds/meow.wav" id="5_ghano"]
 
 [sub_resource type="Resource" id="Resource_n0uq7"]
@@ -15,37 +16,13 @@ soundIdString = "meow"
 
 [resource]
 script = ExtResource("3_r8xcl")
-characterState = 0
 internalName = "attackJumpKickPrep"
-displayName = ""
 animationName = "attack_jumpKick_longer"
-startingFrame = 0
 endingFrame = 18
-isHitStunState = false
-loop = false
-canTurnMidMove = false
 logicalVelocityPerFrame = Vector2i(-6000, -14000)
 logicalAccelerationPerFrame = Vector2i(0, 2000)
-keepMomentumPercent = 0
-spawnProjectileAtFrame = {}
-canGainMeter = true
-meterCost = 0
-canMeterBreak = false
-forcedMeterBreak = false
-canBeUsedBeforeRoundBegins = false
-canBeUsedAfterRoundEnds = false
-requiresInfinityInstall = false
-requiresZeroInstall = false
-requiresAnyInstall = false
-forbiddenButtons = Array[int]([])
 bufferStartLeniency = 5
-bufferLengthLeniency = 10
-useRawBuffer = false
 input = Array[int]([1, 5, 4, 16])
 inputVariant1 = Array[int]([1, 5, 4, 16384])
-inputVariant2 = Array[int]([])
-inputVariant3 = Array[int]([])
-cancelRoutes = Array[Resource("res://scripts/cancelRoute.gd")]([ExtResource("1_4fhik"), ExtResource("1_tudhk")])
-guardFrames = Vector2i(-1, -1)
+cancelRoutes = Array[ExtResource("1_f4wlw")]([ExtResource("1_4fhik"), ExtResource("1_tudhk")])
 soundsAtFrame = Array[ExtResource("4_wvnnu")]([SubResource("Resource_n0uq7")])
-timestopFrames = 0

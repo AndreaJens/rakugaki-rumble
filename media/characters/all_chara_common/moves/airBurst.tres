@@ -1,43 +1,24 @@
-[gd_resource type="Resource" script_class="CharacterMove" load_steps=5 format=3 uid="uid://c7w154egxscjy"]
+[gd_resource type="Resource" script_class="CharacterMove" format=3 uid="uid://c7w154egxscjy"]
 
 [ext_resource type="Resource" uid="uid://c5bousk26xbs8" path="res://media/characters/all_chara_common/moves/cancels/to_hkd.tres" id="1_l8i75"]
+[ext_resource type="Script" uid="uid://icbgusas487e" path="res://scripts/cancelRoute.gd" id="1_n6c8s"]
 [ext_resource type="Resource" uid="uid://c54qcxfrnrogo" path="res://media/characters/all_chara_common/moves/cancels/to_hurt_state.tres" id="1_ocan4"]
-[ext_resource type="Script" path="res://scripts/move.gd" id="2_0gwsu"]
+[ext_resource type="Script" uid="uid://d1m1a6oxxr32u" path="res://scripts/move.gd" id="2_0gwsu"]
 [ext_resource type="Resource" uid="uid://dvc5l05lmwwm8" path="res://media/sounds/install_sound.tres" id="3_3vlth"]
+[ext_resource type="Script" uid="uid://cqnlfrsyrn4wo" path="res://scripts/soundAtFrame.gd" id="5_vsw4t"]
 
 [resource]
 script = ExtResource("2_0gwsu")
 characterState = 1
 internalName = "airBurst"
-displayName = ""
 animationName = "airBurst"
-startingFrame = 0
 endingFrame = 35
-isHitStunState = false
-loop = false
-canTurnMidMove = false
 logicalVelocityPerFrame = Vector2i(-5000, -5000)
 logicalAccelerationPerFrame = Vector2i(0, 500)
-keepMomentumPercent = 0
-spawnProjectileAtFrame = {}
-canGainMeter = true
 meterCost = 30000
 canMeterBreak = true
-forcedMeterBreak = false
-canBeUsedBeforeRoundBegins = false
-canBeUsedAfterRoundEnds = false
-requiresInfinityInstall = false
-requiresZeroInstall = false
-requiresAnyInstall = false
-forbiddenButtons = Array[int]([])
-bufferStartLeniency = 3
 bufferLengthLeniency = 5
-useRawBuffer = false
 input = Array[int]([32])
-inputVariant1 = Array[int]([])
-inputVariant2 = Array[int]([])
-inputVariant3 = Array[int]([])
-cancelRoutes = Array[Resource("res://scripts/cancelRoute.gd")]([ExtResource("1_ocan4"), ExtResource("1_l8i75")])
-guardFrames = Vector2i(-1, -1)
-soundsAtFrame = Array[Resource("res://scripts/soundAtFrame.gd")]([ExtResource("3_3vlth")])
+cancelRoutes = Array[ExtResource("1_n6c8s")]([ExtResource("1_ocan4"), ExtResource("1_l8i75")])
+soundsAtFrame = Array[ExtResource("5_vsw4t")]([ExtResource("3_3vlth")])
 timestopFrames = 15

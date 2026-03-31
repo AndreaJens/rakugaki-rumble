@@ -1,13 +1,11 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene format=3 uid="uid://cndi64dle4nhh"]
 
-[ext_resource path="res://addons/godot-rollback-netcode/log_inspector/FrameDataGrid.gd" type="Script" id=1]
+[ext_resource type="Script" uid="uid://dellwf53g2rpj" path="res://addons/godot-rollback-netcode/log_inspector/FrameDataGrid.gd" id="1"]
 
-[node name="FrameViewerDataGrid" type="Tree"]
+[node name="FrameViewerDataGrid" type="Tree" unique_id=97934107]
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 hide_root = true
 select_mode = 1
-script = ExtResource( 1 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
+script = ExtResource("1")
